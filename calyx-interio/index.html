@@ -72,36 +72,26 @@ body.menu-open .menu-btn .plus{transform:rotate(90deg)}
 .menu-btn .menu-word span{display:inline-block;transition:transform .45s var(--ease)}
 .menu-btn:hover .menu-word span{transform:translateY(-3px)}
 
-/* ---------- menu overlay: Shed orange panel ---------- */
-.menu{position:fixed;inset:0;z-index:55;background:linear-gradient(180deg,var(--error) 0%,var(--orange) 46%,var(--yellow) 100%);color:var(--black);
+/* ---------- menu overlay: Shed flat orange panel, links anchored low ---------- */
+.menu{position:fixed;inset:0;z-index:55;background:var(--orange);color:var(--black);
   clip-path:inset(100% 0 0 0);visibility:hidden;
   transition:clip-path .7s var(--ease-io),visibility 0s .7s;
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding:calc(var(--head-h) + 10px) var(--pad) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding:calc(var(--head-h) + 24px) 0 calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible;
   transition:clip-path .7s var(--ease-io)}
-.menu nav{display:flex;flex-direction:column}
-.menu-row{position:relative;overflow:hidden}
-.menu-row::before,.menu-row::after{content:"";position:absolute;left:0;right:0;height:1px;
-  background:var(--black);transform:scaleX(0);transform-origin:left;
-  transition:transform .8s var(--ease)}
-.menu-row::before{top:0}
-.menu-row::after{bottom:0}
-.menu-row:hover::before,.menu-row:hover::after,
-.menu-row:focus-within::before,.menu-row:focus-within::after,
-.menu-row:has(>a.active)::before,.menu-row:has(>a.active)::after{transform:scaleX(1)}
+.menu nav{display:flex;flex-direction:column;width:100%}
+.menu-row{position:relative;overflow:hidden;border-bottom:1px solid var(--black)}
 .menu-row>a{font-family:var(--display);font-weight:900;text-transform:uppercase;
-  font-size:clamp(44px,7.4vw,106px);line-height:.96;letter-spacing:-.035em;
-  display:block;width:100%;padding:4px 0 8px;color:var(--black)}
-.menu-row>a .m-in{display:flex;align-items:baseline;gap:18px;
+  font-size:clamp(40px,min(5.7vw,11.8vh),112px);line-height:.92;letter-spacing:-.04em;
+  display:block;width:100%;padding:3px 10px 5px;color:var(--black)}
+.menu-row>a .m-in{display:block;
   transform:translateY(115%);transition:transform .65s var(--ease)}
-.menu-row>a small{font-family:var(--body);font-weight:500;font-size:13px;
-  letter-spacing:.05em;opacity:.8}
-.menu-row>a.active{color:var(--yellow)}
-.menu nav:has(.menu-row:hover>a:not(.active)) .menu-row>a.active,
-.menu nav:has(.menu-row:focus-within>a:not(.active)) .menu-row>a.active{color:var(--black)}
+.menu nav .menu-row:first-child>a{color:var(--yellow)}
+.menu nav:has(.menu-row:not(:first-child):hover>a) .menu-row:first-child>a,
+.menu nav:has(.menu-row:not(:first-child):focus-within>a) .menu-row:first-child>a{color:var(--black)}
 .menu nav .menu-row:hover>a,.menu nav .menu-row:focus-within>a{color:var(--yellow)}
-.menu-pills{position:absolute;right:0;bottom:16px;display:flex;gap:8px;
+.menu-pills{position:absolute;right:var(--pad);bottom:11px;display:flex;gap:8px;
   opacity:0;transform:translateY(10px);pointer-events:none;
   transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .menu-row:hover .menu-pills,.menu-row:focus-within .menu-pills{
@@ -115,11 +105,6 @@ body.menu-open .menu-row:nth-child(1)>a .m-in{transition-delay:.14s}
 body.menu-open .menu-row:nth-child(2)>a .m-in{transition-delay:.21s}
 body.menu-open .menu-row:nth-child(3)>a .m-in{transition-delay:.28s}
 body.menu-open .menu-row:nth-child(4)>a .m-in{transition-delay:.35s}
-body.menu-open .menu-row:nth-child(5)>a .m-in{transition-delay:.42s}
-.menu-foot{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 44px;
-  font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--black)}
-.menu-foot a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
-.menu-foot a:hover{text-decoration-thickness:2px}
 
 /* ---------- route wipe + cursor follower ---------- */
 .wipe{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);pointer-events:none;
@@ -575,7 +560,8 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .film-card .ph{aspect-ratio:4/3.4}
   .proj-film .ph{aspect-ratio:4/3}
   .play{width:88px;height:88px}
-  .menu-pills{bottom:10px;gap:6px}
+  .menu-row>a{font-size:clamp(36px,min(15vw,11.8vh),64px);padding-left:8px}
+  .menu-pills{bottom:8px;gap:6px;right:10px}
   .menu-pills a{font-size:10.5px;padding:6px 10px 7px}
   .sector-row .count{display:none}
   .work-grid{grid-template-columns:1fr;gap:38px}
@@ -615,18 +601,11 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Main">
-    <div class="menu-row"><a href="#/" class="active"><span class="m-in"><small>01</small>Home</span></a></div>
-    <div class="menu-row"><a href="#/services"><span class="m-in"><small>02</small>Services</span></a></div>
-    <div class="menu-row"><a href="#/work"><span class="m-in"><small>03</small>Work</span></a><span class="menu-pills"><a href="#/work?mode=featured">See featured</a><a href="#/work?mode=index">See index</a></span></div>
-    <div class="menu-row"><a href="#/about"><span class="m-in"><small>04</small>About</span></a></div>
-    <div class="menu-row"><a href="#/contact"><span class="m-in"><small>05</small>Contact</span></a></div>
+    <div class="menu-row"><a href="#/about"><span class="m-in">About</span></a></div>
+    <div class="menu-row"><a href="#/services"><span class="m-in">Services</span></a></div>
+    <div class="menu-row"><a href="#/work"><span class="m-in">Work</span></a><span class="menu-pills"><a href="#/work?mode=featured">See featured</a><a href="#/work?mode=index">See index</a></span></div>
+    <div class="menu-row"><a href="#/contact"><span class="m-in">Contact</span></a></div>
   </nav>
-  <div class="menu-foot">
-    <a href="https://www.linkedin.com/company/calyxinterio" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:projects@calyxinterio.in">projects@calyxinterio.in</a>
-    <a href="tel:+919910772049">+91 9910 772 049</a>
-    <span>New Friends Colony, New Delhi</span>
-  </div>
 </div>
 
 <main id="app"></main>
@@ -1833,7 +1812,7 @@ function route(){
     clearTimers(); closeMenu(); closeLightbox();
     document.body.dataset.view = view;
     document.getElementById("headPill").innerHTML = HEAD_PILLS[view];
-    var activeHref = {home:"#/",services:"#/services",work:"#/work",project:"#/work",about:"#/about",contact:"#/contact"}[view];
+    var activeHref = {home:"",services:"#/services",work:"#/work",project:"#/work",about:"#/about",contact:"#/contact"}[view];
     document.querySelectorAll(".menu-row>a").forEach(function(a){
       a.classList.toggle("active", a.getAttribute("href") === activeHref);
     });
@@ -1896,6 +1875,7 @@ menuBtn.addEventListener("click", function(){
 document.querySelectorAll(".menu a").forEach(function(a){
   a.addEventListener("click", closeMenu);
 });
+document.querySelector(".wordmark").addEventListener("click", closeMenu);
 /* lightbox controls */
 document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", function(){ stepLightbox(-1); });
