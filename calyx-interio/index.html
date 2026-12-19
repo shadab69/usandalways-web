@@ -14,8 +14,9 @@
 <style>
 /* Hallmark stamp: shed-architecture reference build, Calyx content. Critique: type and blue carry it, photos carry colour. Waiver: pill uppercase labels and section numbers are the reference site's observed label treatment, user asked for that architecture. */
 :root{
-  --paper:#ffffff; --ink:#161616; --blue:#2e00ff; --blue-deep:#1d00b8;
-  --cream:#f6f2e7; --sky:#cfe6ff; --grey:#e9e9e7; --line:rgba(22,22,22,.28);
+  --paper:#ffffff; --ink:#1c1c1c; --blue:#3b15eb; --blue-deep:#0f00b0;
+  --cream:#fffbef; --sky:#6ccaff; --grey:#ebebeb; --line:rgba(28,28,28,.28);
+  --orange:#f48502; --yellow:#ffc700; --black:#000000; --error:#ff4d00;
   --line-w:rgba(255,255,255,.45);
   --display:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
   --body:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -35,7 +36,8 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.blue-sec :focus-visible,.menu :focus-visible{outline-color:var(--cream)}
+.blue-sec :focus-visible{outline-color:var(--cream)}
+.menu :focus-visible{outline-color:var(--black)}
 h1,h2,h3,p{margin:0}
 .wrap{padding-left:var(--pad);padding-right:var(--pad)}
 
@@ -47,7 +49,8 @@ header{position:fixed;inset:0 0 auto 0;height:var(--head-h);z-index:60;
 header>*{pointer-events:auto}
 body[data-view="services"] header,body[data-view="about"] header,
 body[data-view="contact"] header{color:var(--blue)}
-body.menu-open header{color:var(--cream)}
+body.menu-open header{color:var(--black)}
+body.menu-open a.head-pill:hover{background:var(--black);border-color:var(--black);color:var(--orange)}
 .wordmark{font-family:var(--serif);font-weight:700;font-size:36px;line-height:.9;
   letter-spacing:-.03em;padding:2px 6px 8px 0}
 .head-pill{margin-top:6px;border:1px solid currentColor;border-radius:999px;
@@ -55,6 +58,8 @@ body.menu-open header{color:var(--cream)}
   text-transform:uppercase;white-space:nowrap;min-height:32px;
   display:inline-flex;align-items:center;transition:background .3s,color .3s}
 a.head-pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.head-pill.roll{animation:pillRoll .5s var(--ease)}
+@keyframes pillRoll{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
 body[data-view="services"] a.head-pill:hover,body[data-view="about"] a.head-pill:hover,
 body[data-view="contact"] a.head-pill:hover{background:var(--blue);border-color:var(--blue)}
 .menu-btn{font-family:var(--display);font-weight:800;font-size:29px;line-height:1;
@@ -62,46 +67,68 @@ body[data-view="contact"] a.head-pill:hover{background:var(--blue);border-color:
   min-height:44px;padding:2px 0 8px 10px}
 .menu-btn .plus{font-weight:300;font-size:30px;display:inline-block;
   transition:transform .5s var(--ease)}
-body.menu-open .menu-btn .plus{transform:rotate(45deg)}
+body.menu-open .menu-btn .plus{transform:rotate(90deg)}
 .menu-btn .menu-word{overflow:hidden;display:inline-block}
 .menu-btn .menu-word span{display:inline-block;transition:transform .45s var(--ease)}
 .menu-btn:hover .menu-word span{transform:translateY(-3px)}
 
-/* ---------- menu overlay ---------- */
-.menu{position:fixed;inset:0;z-index:55;background:var(--blue);color:var(--cream);
-  clip-path:inset(0 0 100% 0);visibility:hidden;
-  transition:clip-path .75s var(--ease-io),visibility 0s .75s;
+/* ---------- menu overlay: Shed orange panel ---------- */
+.menu{position:fixed;inset:0;z-index:55;background:linear-gradient(180deg,var(--error) 0%,var(--orange) 46%,var(--yellow) 100%);color:var(--black);
+  clip-path:inset(100% 0 0 0);visibility:hidden;
+  transition:clip-path .7s var(--ease-io),visibility 0s .7s;
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding:calc(var(--head-h) + 10px) var(--pad) 26px}
+  padding:calc(var(--head-h) + 10px) var(--pad) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible;
-  transition:clip-path .75s var(--ease-io)}
+  transition:clip-path .7s var(--ease-io)}
 .menu nav{display:flex;flex-direction:column}
-.menu nav a{font-family:var(--display);font-weight:900;text-transform:uppercase;
-  font-size:clamp(46px,9.5vw,128px);line-height:.94;letter-spacing:-.035em;
-  display:flex;align-items:baseline;gap:18px;padding:2px 0;width:fit-content;
-  opacity:0;transform:translateY(56px)}
-.menu nav a small{font-family:var(--body);font-weight:500;font-size:13px;
-  letter-spacing:.05em;opacity:.75}
-.menu nav a:hover{color:var(--sky)}
-body.menu-open .menu nav a{opacity:1;transform:none;
-  transition:opacity .6s var(--ease),transform .7s var(--ease),color .25s}
-body.menu-open .menu nav a:nth-child(1){transition-delay:.16s,.16s,0s}
-body.menu-open .menu nav a:nth-child(2){transition-delay:.23s,.23s,0s}
-body.menu-open .menu nav a:nth-child(3){transition-delay:.3s,.3s,0s}
-body.menu-open .menu nav a:nth-child(4){transition-delay:.37s,.37s,0s}
-body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
-.menu-foot{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 44px;
-  font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.menu-row{position:relative;overflow:hidden}
+.menu-row::before,.menu-row::after{content:"";position:absolute;left:0;right:0;height:1px;
+  background:var(--black);transform:scaleX(0);transform-origin:left;
+  transition:transform .8s var(--ease)}
+.menu-row::before{top:0}
+.menu-row::after{bottom:0}
+.menu-row:hover::before,.menu-row:hover::after,
+.menu-row:focus-within::before,.menu-row:focus-within::after,
+.menu-row:has(>a.active)::before,.menu-row:has(>a.active)::after{transform:scaleX(1)}
+.menu-row>a{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(44px,7.4vw,106px);line-height:.96;letter-spacing:-.035em;
+  display:block;width:100%;padding:4px 0 8px;color:var(--black)}
+.menu-row>a .m-in{display:flex;align-items:baseline;gap:18px;
+  transform:translateY(115%);transition:transform .65s var(--ease)}
+.menu-row>a small{font-family:var(--body);font-weight:500;font-size:13px;
+  letter-spacing:.05em;opacity:.8}
+.menu-row>a.active{color:var(--yellow)}
+.menu nav:has(.menu-row:hover>a:not(.active)) .menu-row>a.active,
+.menu nav:has(.menu-row:focus-within>a:not(.active)) .menu-row>a.active{color:var(--black)}
+.menu nav .menu-row:hover>a,.menu nav .menu-row:focus-within>a{color:var(--yellow)}
+.menu-pills{position:absolute;right:0;bottom:16px;display:flex;gap:8px;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.menu-row:hover .menu-pills,.menu-row:focus-within .menu-pills{
+  opacity:1;transform:none;pointer-events:auto}
+.menu-pills a{border:1px solid var(--black);border-radius:999px;padding:7px 14px 8px;
+  font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--black);transition:background .3s,color .3s}
+.menu-pills a:hover,.menu-pills a:focus-visible{background:var(--black);color:var(--orange)}
+body.menu-open .menu-row>a .m-in{transform:none}
+body.menu-open .menu-row:nth-child(1)>a .m-in{transition-delay:.14s}
+body.menu-open .menu-row:nth-child(2)>a .m-in{transition-delay:.21s}
+body.menu-open .menu-row:nth-child(3)>a .m-in{transition-delay:.28s}
+body.menu-open .menu-row:nth-child(4)>a .m-in{transition-delay:.35s}
+body.menu-open .menu-row:nth-child(5)>a .m-in{transition-delay:.42s}
+.menu-foot{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 44px;
+  font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--black)}
 .menu-foot a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.menu-foot a:hover{text-decoration-thickness:2px}
 
 /* ---------- route wipe + cursor follower ---------- */
-.wipe{position:fixed;inset:0;z-index:80;background:var(--blue);pointer-events:none;
+.wipe{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);pointer-events:none;
   clip-path:inset(100% 0 0 0)}
 .wipe.go{animation:wipe .82s var(--ease-io) forwards}
 @keyframes wipe{0%{clip-path:inset(100% 0 0 0)}45%,55%{clip-path:inset(0 0 0 0)}
   100%{clip-path:inset(0 0 100% 0)}}
 .follower{position:fixed;left:0;top:0;z-index:70;width:76px;height:76px;border-radius:50%;
-  background:var(--blue);color:var(--cream);display:flex;align-items:center;justify-content:center;
+  background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.4);
   transition:opacity .3s var(--ease)}
@@ -116,7 +143,7 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .pill{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:999px;
   padding:3px 11px 4px;font-size:12px;font-weight:500;letter-spacing:.04em;
   text-transform:uppercase;line-height:1.3}
-.pill.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.fill{background:var(--blue);border-color:var(--blue);color:var(--cream)}
 .pill.fill-ink{background:var(--ink);border-color:var(--ink);color:#fff}
 .u-link{font-family:var(--display);font-weight:700;text-transform:uppercase;
   font-size:19px;letter-spacing:.01em;display:inline-block;padding:10px 0 4px;
@@ -188,14 +215,14 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .split-side{border-left:1px solid var(--line);margin-left:14px;padding:6px 0 6px 18px;
   display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .split-side p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;max-width:30ch}
-.circle-badge{width:104px;height:104px;border-radius:50%;background:var(--blue);color:var(--cream);
+.circle-badge{width:104px;height:104px;border-radius:50%;background:var(--blue);color:#fff;
   display:flex;align-items:center;justify-content:center;text-align:center;
   font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.35;
   transition:transform .5s var(--ease),background .3s}
 .circle-badge:hover{transform:scale(1.1) rotate(-6deg);background:var(--blue-deep)}
 
 /* ---------- blue sector section ---------- */
-.blue-sec{background:var(--blue);color:#fff;margin-top:11vh;padding:22px var(--pad) 8vh}
+.blue-sec{background:var(--blue-deep);color:#fff;margin-top:11vh;padding:22px var(--pad) 8vh}
 .blue-sec .serif-intro{font-family:var(--serif);font-size:clamp(21px,2.3vw,31px);
   line-height:1.28;max-width:27ch;margin:5vh 0 26px}
 .sector-list{margin-top:8vh}
@@ -257,13 +284,12 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .film-card .ph img{transform:scale(1.14);transition:transform 1s var(--ease)}
 .film-card:hover .ph img{transform:scale(1.04)}
 .play{position:absolute;left:50%;top:50%;z-index:2;width:104px;height:104px;border-radius:50%;
-  background:var(--blue);color:var(--cream);display:flex;flex-direction:column;gap:2px;
+  background:#fff;color:var(--black);display:flex;flex-direction:column;gap:2px;
   align-items:center;justify-content:center;font-size:11px;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;line-height:1.2;text-align:center;
   transform:translate(-50%,-50%);transition:transform .5s var(--ease),background .3s}
 .play svg{width:20px;height:22px;margin-bottom:2px}
-.film-card:hover .play,.proj-film:hover .play{transform:translate(-50%,-50%) scale(1.12) rotate(-4deg);
-  background:var(--blue-deep)}
+.film-card:hover .play,.proj-film:hover .play{transform:translate(-50%,-50%) scale(1.12) rotate(-4deg)}
 .film-card .watch{display:block;margin-top:10px;color:var(--blue);font-size:13px;font-weight:600;
   letter-spacing:.05em;text-transform:uppercase}
 .proj-film{display:block;margin:0 var(--pad) 8vh}
@@ -316,7 +342,7 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .svc-panel .u-link{font-size:16px;color:var(--blue)}
 
 /* ---------- why calyx + mantra ---------- */
-.why{background:var(--blue);color:var(--cream);padding:9vh var(--pad) 10vh}
+.why{background:var(--blue-deep);color:var(--cream);padding:9vh var(--pad) 10vh}
 .why h2{font-size:clamp(56px,11vw,172px)}
 .why .serif{font-size:clamp(19px,2vw,26px);line-height:1.35;max-width:34ch;margin-top:30px}
 .why .mantra{font-family:var(--display);font-weight:700;letter-spacing:-.028em;
@@ -483,8 +509,8 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   background:none;font:inherit;font-size:20px;padding:10px 2px 12px;border-radius:0;min-height:48px}
 .field textarea{min-height:110px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--blue)}
-.field .err{display:none;color:var(--blue);font-size:14px;margin-top:7px;font-weight:500}
-.field.bad input,.field.bad select,.field.bad textarea{border-bottom-color:var(--blue)}
+.field .err{display:none;color:var(--error);font-size:14px;margin-top:7px;font-weight:500}
+.field.bad input,.field.bad select,.field.bad textarea{border-bottom-color:var(--error)}
 .field.bad .err{display:block}
 .form-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;
@@ -549,6 +575,8 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .film-card .ph{aspect-ratio:4/3.4}
   .proj-film .ph{aspect-ratio:4/3}
   .play{width:88px;height:88px}
+  .menu-pills{bottom:10px;gap:6px}
+  .menu-pills a{font-size:10.5px;padding:6px 10px 7px}
   .sector-row .count{display:none}
   .work-grid{grid-template-columns:1fr;gap:38px}
   .search{margin-left:0;width:100%}
@@ -580,20 +608,21 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 <header>
   <a class="wordmark" href="#/" aria-label="Calyx Interio, home">Calyx.</a>
   <span id="headPill"></span>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
-    <span class="plus" aria-hidden="true">+</span><span class="menu-word"><span>Menu</span></span>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span class="plus" id="menuPlus" aria-hidden="true">+</span><span class="menu-word"><span id="menuWord">Menu</span></span>
   </button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Main">
-    <a href="#/"><small>01</small>Home</a>
-    <a href="#/services"><small>02</small>Services</a>
-    <a href="#/work"><small>03</small>Work</a>
-    <a href="#/about"><small>04</small>About</a>
-    <a href="#/contact"><small>05</small>Contact</a>
+    <div class="menu-row"><a href="#/" class="active"><span class="m-in"><small>01</small>Home</span></a></div>
+    <div class="menu-row"><a href="#/services"><span class="m-in"><small>02</small>Services</span></a></div>
+    <div class="menu-row"><a href="#/work"><span class="m-in"><small>03</small>Work</span></a><span class="menu-pills"><a href="#/work?mode=featured">See featured</a><a href="#/work?mode=index">See index</a></span></div>
+    <div class="menu-row"><a href="#/about"><span class="m-in"><small>04</small>About</span></a></div>
+    <div class="menu-row"><a href="#/contact"><span class="m-in"><small>05</small>Contact</span></a></div>
   </nav>
   <div class="menu-foot">
+    <a href="https://www.linkedin.com/company/calyxinterio" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:projects@calyxinterio.in">projects@calyxinterio.in</a>
     <a href="tel:+919910772049">+91 9910 772 049</a>
     <span>New Friends Colony, New Delhi</span>
@@ -1286,6 +1315,7 @@ function viewServices(){
 var workState = { sector:"All", query:"", mode:"featured" };
 function viewWork(params){
   if (params && params.sector && SECTORS.indexOf(params.sector) > -1) workState.sector = params.sector;
+  if (params && (params.mode === "featured" || params.mode === "index")) workState.mode = params.mode;
   var filters = ["All"].concat(SECTORS).map(function(s){
     return '<button type="button" class="filter-btn' + (workState.sector===s?" on":"")
       + '" data-sector="' + esc(s) + '">' + esc(s==="All" ? "All work" : (SECTOR_SHORT[s]||s)) + '</button>';
@@ -1803,6 +1833,10 @@ function route(){
     clearTimers(); closeMenu(); closeLightbox();
     document.body.dataset.view = view;
     document.getElementById("headPill").innerHTML = HEAD_PILLS[view];
+    var activeHref = {home:"#/",services:"#/services",work:"#/work",project:"#/work",about:"#/about",contact:"#/contact"}[view];
+    document.querySelectorAll(".menu-row>a").forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === activeHref);
+    });
     if (view === "home") viewHome();
     else if (view === "services") viewServices();
     else if (view === "work") viewWork(r.params);
@@ -1829,17 +1863,35 @@ window.addEventListener("hashchange", route);
 
 /* menu */
 var menuBtn = document.getElementById("menuBtn");
+var savedPill = null;
+function setPill(html){
+  var holder = document.getElementById("headPill");
+  holder.innerHTML = html;
+  var pill = holder.querySelector(".head-pill");
+  if (pill && !reduced){ pill.classList.remove("roll"); void pill.offsetWidth; pill.classList.add("roll"); }
+}
 function closeMenu(){
+  if (!document.body.classList.contains("menu-open")) return;
   document.body.classList.remove("menu-open");
   menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.setAttribute("aria-label","Open menu");
+  document.getElementById("menuWord").textContent = "Menu";
+  document.getElementById("menuPlus").textContent = "+";
   document.getElementById("menu").setAttribute("aria-hidden","true");
+  if (savedPill !== null){ setPill(savedPill); savedPill = null; }
   if (lenis) lenis.start();
 }
 menuBtn.addEventListener("click", function(){
-  var open = document.body.classList.toggle("menu-open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-  document.getElementById("menu").setAttribute("aria-hidden", String(!open));
-  if (lenis){ if (open) lenis.stop(); else lenis.start(); }
+  if (document.body.classList.contains("menu-open")){ closeMenu(); return; }
+  document.body.classList.add("menu-open");
+  menuBtn.setAttribute("aria-expanded","true");
+  menuBtn.setAttribute("aria-label","Close menu");
+  document.getElementById("menuWord").textContent = "Close";
+  document.getElementById("menuPlus").textContent = "\u00d7";
+  document.getElementById("menu").setAttribute("aria-hidden","false");
+  savedPill = document.getElementById("headPill").innerHTML;
+  setPill('<span class="head-pill">What\'s your destination?</span>');
+  if (lenis) lenis.stop();
 });
 document.querySelectorAll(".menu a").forEach(function(a){
   a.addEventListener("click", closeMenu);
