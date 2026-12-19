@@ -7,6 +7,7 @@
 <meta name="description" content="Calyx Interio. Turnkey interior execution for retail brands, established 2014 in New Delhi. Outlets from 300 to 30,000 sq ft, one accountable team from drawing to handover.">
 <link rel="icon" href="data:,">
 <title>Calyx Interio. We Build Stores.</title>
+<link rel="preconnect" href="https://calyxinterio.in">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
@@ -126,7 +127,7 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .huge{font-family:var(--display);font-weight:900;text-transform:uppercase;
   letter-spacing:-.035em;line-height:.9;overflow-wrap:break-word}
 .statement{font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-height:1.02}
-.statement .w{opacity:.24;transition:opacity .25s linear}
+.statement .w{opacity:.42;transition:opacity .25s linear}
 .no-anim .statement .w{opacity:1}
 .ph{overflow:hidden;background:var(--grey);position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
@@ -223,9 +224,9 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
   font-size:clamp(27px,3.5vw,54px);transition:color .25s,transform .45s var(--ease)}
 .client-row .see{font-family:var(--body);font-weight:500;font-size:12.5px;
   letter-spacing:.04em;text-transform:uppercase;color:var(--blue);white-space:nowrap;
-  opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--ease)}
+  opacity:.9;transition:opacity .3s,transform .4s var(--ease)}
 .client-row:hover{color:var(--blue);transform:translateX(10px)}
-.client-row:hover .see,.client-row:focus-visible .see{opacity:1;transform:none}
+.client-row:hover .see,.client-row:focus-visible .see{opacity:1}
 
 /* ---------- latest projects ---------- */
 .latest{padding:9vh var(--pad) 2vh}
@@ -243,6 +244,32 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .caption{text-align:center;padding:20px 8% 0;font-size:clamp(17px,1.6vw,21px);line-height:1.35}
 .caption b{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .caption .serif{font-size:1.06em}
+
+/* ---------- store walkthrough films ---------- */
+.films{padding:9vh var(--pad) 4vh}
+.films .serif-intro{font-family:var(--serif);font-size:clamp(21px,2.3vw,31px);
+  line-height:1.28;max-width:30ch;margin-top:5vh}
+.films-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  margin-top:6vh;align-items:start}
+.film-card{display:block}
+.film-card:nth-child(2){margin-top:9vh}
+.film-card .ph{aspect-ratio:4/4.7}
+.film-card .ph img{transform:scale(1.14);transition:transform 1s var(--ease)}
+.film-card:hover .ph img{transform:scale(1.04)}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:104px;height:104px;border-radius:50%;
+  background:var(--blue);color:var(--cream);display:flex;flex-direction:column;gap:2px;
+  align-items:center;justify-content:center;font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;line-height:1.2;text-align:center;
+  transform:translate(-50%,-50%);transition:transform .5s var(--ease),background .3s}
+.play svg{width:20px;height:22px;margin-bottom:2px}
+.film-card:hover .play,.proj-film:hover .play{transform:translate(-50%,-50%) scale(1.12) rotate(-4deg);
+  background:var(--blue-deep)}
+.film-card .watch{display:block;margin-top:10px;color:var(--blue);font-size:13px;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase}
+.proj-film{display:block;margin:0 var(--pad) 8vh}
+.proj-film .ph{aspect-ratio:16/7}
+.proj-film .ph img{transform:scale(1.14);transition:transform 1s var(--ease)}
+.proj-film:hover .ph img{transform:scale(1.04)}
 
 /* ---------- page heroes (services, work, about, contact) ---------- */
 .page-hero{padding:calc(var(--head-h) + 7vh) var(--pad) 5vh;text-align:center}
@@ -294,7 +321,7 @@ body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
 .why .serif{font-size:clamp(19px,2vw,26px);line-height:1.35;max-width:34ch;margin-top:30px}
 .why .mantra{font-family:var(--display);font-weight:700;letter-spacing:-.028em;
   line-height:1.04;font-size:clamp(32px,4.9vw,74px);margin-top:13vh;max-width:24ch}
-.why .mantra .w{opacity:.3}
+.why .mantra .w{opacity:.45}
 .no-anim .why .mantra .w{opacity:1}
 
 /* ---------- quote carousel ---------- */
@@ -517,6 +544,11 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .client-row .see{opacity:1;transform:none}
   .latest-grid{grid-template-columns:1fr}
   .latest-card:nth-child(2){margin-top:0}
+  .films-grid{grid-template-columns:1fr;gap:40px}
+  .film-card:nth-child(2){margin-top:0}
+  .film-card .ph{aspect-ratio:4/3.4}
+  .proj-film .ph{aspect-ratio:4/3}
+  .play{width:88px;height:88px}
   .sector-row .count{display:none}
   .work-grid{grid-template-columns:1fr;gap:38px}
   .search{margin-left:0;width:100%}
@@ -592,6 +624,10 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
     Outlets from 300 to 30,000 sq ft, one accountable team from drawing to handover.</p>
     <p>Projects include New Age Diamonds, Palmonas, Tribe by Croma, FILA, Mamaearth,
     Duroflex, SleepyCat, Mokobara, Dessange Paris and 20 more brands.</p>
+    <p>Store walkthrough films:
+    <a href="https://www.instagram.com/reel/DbnunbtB8v-/">Palmonas, Bangalore</a>,
+    <a href="https://www.instagram.com/reel/DSm0VoIEtUm/">Virgio, Hyderabad</a>,
+    <a href="https://www.instagram.com/reel/DODSMnHkoQ1/">Limelight Diamonds, Hyderabad</a>.</p>
     <p>Contact: <a href="mailto:projects@calyxinterio.in">projects@calyxinterio.in</a>,
     <a href="tel:+919910772049">+91 9910 772 049</a>, A-5, Ground Floor, The Surya Hotel,
     New Friends Colony, New Delhi 110025. Monday to Saturday, 10am to 6pm IST.</p>
@@ -610,94 +646,292 @@ var SECTORS = ["Jewellery","Fashion and apparel","Beauty and wellness","Food and
 
 var PROJECTS = [
 {slug:"new-age-diamods",name:"New Age Diamonds",sector:"Jewellery",loc:"Ludhiana, Punjab",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/11/NAD-3-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/11/NAD-EDITED-6.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/11/NAD-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/11/NAD-6.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/11/nad-2-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/11/nad-1-Edited.jpg"],
  desc:"A lab grown diamond store in Ludhiana, planned around secure glass showcases and a calm circulation path. Polished marble, glass and metal finishes carry the room, and warm focused lighting is set to bring out the stones rather than the ceiling.",
  scope:["Concept design and store layout","Display zones and secure counters","Marble, glass and metal finishes","Lighting design","Civil work, electrical and custom furniture","Signage and brand integration"]},
 {slug:"prime-road-office",name:"Prime Road",sector:"Office",loc:"Avadi, Chennai",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/09/60c77efb-48e0-4fef-b5aa-de65b5a68dc5.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/5c940197-49f3-48b3-85ea-eb6d99e2cfc1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/IMG-20250909-WA0108-Edited-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/IMG-20250909-WA0072-Edited-1-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/IMG-20250909-WA0073-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/064cacaa-5601-4042-8029-efce9a5ca9e1-1.jpg"],
  desc:"A complete office interior in Avadi, Chennai, for a road marking materials company. Workstations, meeting rooms and a lounge are zoned for daily workflow, with glass partitions, laminated surfaces and layered task lighting throughout.",
  scope:["Office design concept","Space planning and zoning","Glass partitions and finishes","Custom workstations and storage","Ambient and task lighting","Civil work, electrical, branding and signage"]},
 {slug:"palmonas",name:"Palmonas",sector:"Jewellery",loc:"Pune",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/09/6.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/palmonas-Edited-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/4.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/5.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/3.jpg"],
  desc:"A fine jewellery store in Pune, built as a complete turnkey interior. Custom display units, marble and glass finishes and a measured lighting scheme keep attention on the pieces, while the layout gives customers a clear path through the store.",
  scope:["Store design and layout","Custom display counters and wall units","Marble flooring and glass showcases","Ambient lighting","Civil work, electrical and custom furniture","Signage and brand integration"]},
 {slug:"virgio",name:"Virgio",sector:"Fashion and apparel",loc:"Vashi, Mumbai",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/09/virgio-Edited-1-e1757403375587.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/VIRGIO-7-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/VIRGRIO-EDITED-3.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/VIRGIO-2-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/974f2f32-3dec-4da8-bd4a-4b0bccfc94ef.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/VIRGIO-Edited.jpg"],
  desc:"A womenswear store in Vashi, Mumbai, for a brand built on sustainable and circular fashion. Laminated wood, glass shelving and metal rails present the collections plainly, with display zones arranged for an easy walk through the floor.",
  scope:["Store design concept","Display zones and circulation","Laminated wood, glass and metal finishes","Custom racks, wall panels and counters","Layered lighting","Civil work, electrical, furniture and signage"]},
 {slug:"sleepycat",name:"SleepyCat",sector:"Home and sleep",loc:"Chennai",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-08-at-17.01.30_855116ec-e1757331229636.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/aad50692-c904-49d3-a38b-3127038e232c.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/9-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/6-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/10-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/7-Edited.jpg"],
  desc:"A SleepyCat experience store where customers can test mattresses, pillows and bedding before they buy. Soft textures, natural wood and warm light set a restful tone, with product zones and a consultation area planned into the floor. The project page also records the brands first experience store at Ghitorni, Delhi.",
  scope:["Concept design","Space planning and product zones","Soft textures and wood finishes","Civil work, carpentry, electrical and plumbing","Custom display units and seating","Brand integration"]},
 {slug:"limelight",name:"Limelight Diamonds",sector:"Jewellery",loc:"Himayat Nagar, Hyderabad",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/09/adobe-.-Edited-Edited.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/limelight-image-edites-4.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/limelight-image-edited-8.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/limelight-image-edited-10-.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/limelight-image-edited-5.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2025/09/LIMELIGHT-3.jpg"],
  desc:"A diamond jewellery outlet in Himayat Nagar, Hyderabad, designed for a considered, unhurried purchase. Marble, glass and metallic accents form the material palette, and bespoke showcases present each collection under focused light.",
  scope:["Concept design","Layout for comfort and privacy","Marble, glass and metallic finishes","Civil work, lighting and carpentry","Bespoke showcases and fixtures","Brand detailing"]},
 {slug:"aukera",name:"Aukera",sector:"Jewellery",loc:"Gaur City, Noida, and more",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17-7.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17-8.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17-5.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17-15.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-17-16.png"],
  desc:"A grown diamond jewellery store with an arched glass entrance and a quiet ivory interior. Custom showcases, marble and metal finishes and soft, even lighting give the collections room to be seen properly, from the first drawing to handover.",
  scope:["Concept design","Space planning","Marble, glass and metal materials","Civil work, carpentry, electrical and plumbing","Custom showcases and fixtures","Brand integration"]},
 {slug:"the-pant-project",name:"The Pant Project",sector:"Fashion and apparel",loc:"Ahmedabad",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2025/05/0-2.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/0-11.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/unnamed-5.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/0-9.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/unnamed-3.png",
+  "https://calyxinterio.in/wp-content/uploads/2025/05/2025-04-28-1.png"],
  desc:"A made to measure trousers and menswear store in Ahmedabad. The interior is precise and contemporary, with custom furniture balanced between function and restraint, in keeping with a brand built on tailored fit.",
  scope:["Concept design","Space planning","Durable, tailored materials","Civil work, carpentry, electrical and plumbing","Custom furniture and fixtures","Brand integration"]},
 {slug:"gynoveda",name:"Gynoveda",sector:"Beauty and wellness",loc:"Ghaziabad and Lucknow, and more",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-1.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-27.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-7.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-32.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-22.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2024/12/0-31.jpeg"],
  desc:"A womens health and wellness outlet, welcoming in tone and planned for a clear flow of customers and staff. Materials were chosen with the brands natural positioning in mind, and the identity is carried through the interior without shouting.",
  scope:["Concept design","Space planning","Considered material selection","Civil work, carpentry, electrical and plumbing","Custom furniture elements","Brand integration"]},
 {slug:"tribe-by-croma",name:"Tribe by Croma",sector:"Electronics",loc:"Dwarka, Delhi, and six more cities",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_175429-004-scaled-e1709620557846.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_184310-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_184233.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_184326-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_184348-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/02/20240301_184320-1.jpg"],
  desc:"Electronics retail for Cromas Tribe format, executed across Dewas, Dwarka in Delhi, Gota in Ahmedabad, Mehsana, Palanpur, Vastral and Jabalpur, among other locations. A tech led interior with interactive product zones and a layout that keeps customer flow moving.",
  scope:["Store design","Layout and product zones","Durable premium materials","Carpentry, electrical, plumbing and lighting","Custom furniture","Brand storytelling in the interior"],
  locFull:"Dewas in Madhya Pradesh, Dwarka in Delhi, Gota in Ahmedabad, Mehsana, Palanpur and Vastral in Gujarat, Jabalpur in Madhya Pradesh, and more."},
 {slug:"mokobara",name:"Mokobara",sector:"Lifestyle and travel",loc:"Gurugram, Amritsar and Delhi",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847976545-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847965182.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847972894.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847960086.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847975389-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2024/08/1722847977232.jpg"],
  desc:"Luggage and travel accessories stores in Gurugram, Amritsar, Basant Lok in Delhi and Lajpat Nagar. A clean, modern interior in the same spirit as the products, with bespoke display units built to present the travel range clearly.",
  scope:["Concept design","Space planning","Premium finishes","Civil work, carpentry, electrical and lighting","Bespoke furniture and display units","Brand integration"]},
 {slug:"dessange-paris-2",name:"Dessange Paris",sector:"Beauty and wellness",loc:"Chennai",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC0073-scaled-e1709622858310.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC9988.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC0058.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC0045.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC0044.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/DSC0064.jpg"],
  desc:"A premium salon and beauty outlet in Chennai for the French Dessange brand. Marble accents, soft lighting and bespoke salon stations, reception and waiting areas were executed to sit comfortably beside the brands global identity.",
  scope:["Design concept","Layout for client flow and salon operations","Marble accents and soft lighting","Civil work to custom fixtures","Bespoke salon stations and counters","Brand integration"]},
 {slug:"mangala-gowri",name:"Mangala Gowri",sector:"Fashion and apparel",loc:"Nellore, Andhra Pradesh",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2024/11/MG-Mall-Chennai-11-scaled-e1732259754914.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MG-Mall-Chennai-34.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MG-Mall-Chennai-36.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MG-Mall-Chennai-34-1.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MG-Mall-Chennai-40.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MG-Mall-Chennai-58.jpeg"],
  desc:"A large fashion store in Nellore that pairs a traditional facade presence with a contemporary retail floor. Display efficiency and a smooth shopping route were planned across levels, with custom fixtures throughout.",
  scope:["Design concept","Space planning across levels","Premium finishes and textures","Civil work, electrical and plumbing","Custom display units","Brand integration"]},
 {slug:"naidu-hall",name:"Naidu Hall",sector:"Fashion and apparel",loc:"Chennai and across Tamil Nadu",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1570.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1576.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1580.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1540.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1510.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1475.jpg"],
  desc:"Family fashion stores executed across Chennai and the region, including Pondicherry, Trichy, Salem, Thanjavur and Nellore. The interiors keep the brands sense of trust and familiarity while giving todays shoppers a contemporary floor.",
  scope:["Store design","Layout for movement and visibility","Elegant, durable finishes","Civil work, carpentry and lighting","Custom furniture and display units","Branding"],
  locFull:"Providence Mall in Pondicherry, and Chennai locations including Mogappair, Pondy Bazaar, T Nagar, Valasaravakkam, Anna Nagar, Tambaram, Velachery and Adyar, with Trichy, Salem, Thanjavur and Nellore among others."},
 {slug:"wrogn",name:"Wrogn",sector:"Fashion and apparel",loc:"Eight cities, including Connaught Place, Delhi",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_83.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_68.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_80.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_005.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_75.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/WROGN_33.jpg"],
  desc:"Bold, urban interiors for the Wrogn fashion label, executed in Vijayawada, Bilaspur, Nagpur, Vadodara, Siliguri, Kakinada, Hyderabad and Connaught Place in Delhi. Custom fixtures carry the collections, and the finish is built to take daily retail wear.",
  scope:["Store design","Layout and customer flow","Durable premium materials","Construction, lighting and custom carpentry","Custom fixtures and display units","Brand integration"],
  locFull:"PVP Mall Vijayawada, Magneto Mall Bilaspur, Dharampet Nagpur, Inorbit Mall Vadodara, City Center Siliguri, SRMT Mall Kakinada, Sarath City Mall Hyderabad and Connaught Place Delhi."},
 {slug:"duroflex-2",name:"Duroflex",sector:"Home and sleep",loc:"Delhi, Gurugram, Noida and eight more",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-06.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-02-e1702462961166.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-09.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-05.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-08.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Duroflex-07.jpg"],
  desc:"Mattress and sleep stores executed across India, from Kirti Nagar and Lajpat Nagar in Delhi to Gurugram, Noida, Indore, Cuttack, Siliguri, Kolkata, Jaipur and Vizag. A clean contemporary interior with bespoke displays for the sleep range.",
  scope:["Store design","Layout and customer flow","Premium materials and finishes","Civil work to lighting and branding","Bespoke furniture and display units","Brand integration"],
  locFull:"Kirti Nagar and Lajpat Nagar and Nirman Vihar in Delhi, AIPL Joy Street Gurugram, Gaur City Mall Noida, Indore, Cuttack, Siliguri, Kolkata, Jaipur and Vizag."},
 {slug:"aadaran",name:"Aadaran",sector:"Fashion and apparel",loc:"",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_3645-scaled-e1702465564819.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_3618.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_3618.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_3637.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_3601.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_3640.jpg"],
  desc:"A premium fashion outlet where elegance and practicality sit together. A customer led layout, considered finishes and bespoke fixtures present the range, with the brand identity carried consistently through the store.",
  scope:["Store design","Layout and display arrangement","Premium finishes","Civil work to custom furniture and branding","Bespoke fixtures","Brand integration"]},
 {slug:"aromas-of-biryani-2",name:"Aromas of Biryani",sector:"Food and beverage",loc:"",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-01.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-02.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-08.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-07.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-05.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/AOB-09.jpg"],
  desc:"A specialty restaurant for biryani, North Indian and Mughlai cuisine. The dining room pairs cultural detail with a contemporary layout, planned seating and durable finishes suited to a busy service.",
  scope:["Restaurant design","Layout and seating plan","Premium, durable materials","Construction to custom furniture and branding","Cultural and culinary decor details","Brand integration"]},
 {slug:"fila",name:"FILA",sector:"Fashion and apparel",loc:"Ambience Mall, New Delhi",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0526-e1702466641307.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0537.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0530.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0540.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0529.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0544.jpg"],
  desc:"A sportswear store at Ambience Mall, New Delhi, arranged in athletic and active style pods with a Game On area at the entrance. A clean palette rooted in Italian minimalism, with linear fixtures in brand colours behind the performance range.",
  scope:["Concept design","Space planning and product zones","Industrial metal, wood and modern lighting","Civil work, carpentry, electrical and plumbing","Custom display units and shelving","Brand integration"]},
 {slug:"chumbak",name:"Chumbak",sector:"Lifestyle and travel",loc:"Delhi",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0493.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0568.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0559.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0553.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0502.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0562.jpg"],
  desc:"A lifestyle store in Delhi for Chumbaks colourful home decor, accessories and gifts. Bright laminates, textured wood and graphic wall treatments reflect the brands playful character, with modular shelving for a wide and changing range.",
  scope:["Concept design","Layout for product discovery","Bright laminates and graphic treatments","Civil work, carpentry, electrical and plumbing","Modular shelves and interactive counters","Brand graphics and colour"]},
 {slug:"wildcraft-2",name:"Wildcraft",sector:"Lifestyle and travel",loc:"Sarjapur, Bengaluru",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/12/MAN00708-404-1-1-e1702540484638.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/12/001.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/MAN00013-10.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/MAN00185-95.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/MAN00191-97.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/MAN00198-101.jpg"],
  desc:"An outdoor and travel store in Sarjapur, Bengaluru, planned as a head to toe travel outfitter. Exposed wood, metal and industrial finishes give a rugged but ordered floor, zoned for gear, apparel, footwear and accessories.",
  scope:["Concept design","Zoned layout","Wood, metal and industrial finishes","Civil work, carpentry, electrical and plumbing","Modular shelving and sturdy displays","Brand integration"]},
 {slug:"raaya",name:"Raaya",sector:"Fashion and apparel",loc:"Indore",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/Facade-e1709794016208.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG-20240102-WA0088-e1709794155269.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/a4c3d291-40ed-4731-b87a-bc77ce63ac53.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/3c99660c-e8b6-4b1e-9010-f2f0445dbe10.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/d727110b-eaaf-4758-a07d-5b8140d21cd1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/7814b002-f662-4b4a-8d9c-65d983e0336a.jpg"],
  desc:"A mens occasion wear store in Indore, where tradition is presented with contemporary restraint. Rich wood, plush upholstery and considered lighting frame sherwanis, kurtas and accessories across distinct sections.",
  scope:["Concept design","Space planning by section","Wood finishes and plush upholstery","Civil work, carpentry, electrical and plumbing","Custom displays and seating","Brand integration"]},
 {slug:"kazo-2",name:"Kazo",sector:"Fashion and apparel",loc:"Bengaluru",imgs:3,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/001.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/005-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/002-2.jpg"],
  desc:"A womens high street fashion store in Bengaluru. Textured laminates, modern lighting and industrial finishes give the floor its edge, with modular shelving and interactive counters for the latest collections.",
  scope:["Concept design","Space planning","Textured laminates and modern lighting","Civil work, carpentry, electrical and plumbing","Modular shelves and interactive counters","Brand integration"]},
 {slug:"one-friday-2",name:"One Friday",sector:"Kids and family",loc:"Ardee Mall, Gurugram",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0488.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0486.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0473.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0483.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0474.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_0481.jpg"],
  desc:"A childrens wear store at Ardee Mall, Gurugram. A bright, playful interior with colourful laminates, soft touch surfaces and playful corners, planned so children and parents can move through the store with ease.",
  scope:["Concept design","Child friendly layout","Colourful laminates and soft surfaces","Civil work, carpentry, electrical and plumbing","Modular displays and interactive shelving","Brand colour and typography"]},
 {slug:"mamaearth",name:"Mamaearth",sector:"Beauty and wellness",loc:"PMC Mall, Karnataka",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/02cac917-2a4f-40a6-83ae-42672c6e2d9a-1-e1702538297331.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/1f80be71-8dff-417a-af96-6e20570dfd67.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/02cac917-2a4f-40a6-83ae-42672c6e2d9a-e1702537912915.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/099275a8-ed32-4225-9c30-13faf79b57f9.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/daf234a9-cb1e-433c-9db2-f7ee682c6ace.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/9b162b94-4b7d-473d-a703-505ef19bf6b4-e1702537942172.jpg"],
  desc:"A personal care store at PMC Mall in Karnataka, designed around the brands natural positioning. Reclaimed wood, natural stone and energy conscious lighting keep the interior clean and calm, with shelving that lets the range speak plainly.",
  scope:["Concept design","Space planning","Natural materials and lighting","Civil work, carpentry, electrical and plumbing","Custom display units and shelving","Brand integration"]},
 {slug:"house-of-toys",name:"House of Toys",sector:"Kids and family",loc:"Bengaluru",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/1-2.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/25-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/27-1-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/14-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/17-1.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/12-1.jpg"],
  desc:"A toy store in Bengaluru with a bold, creative interior and a comfortable pathway that slows the journey through the store. Interactive play zones and themed sections are planned for children and families together.",
  scope:["Concept design","Layout, play zones and themed sections","Colourful laminates and soft flooring","Civil work, carpentry, electrical and plumbing","Interactive play stations and themed furniture","Brand integration"]},
 {slug:"cold-stone",name:"Cold Stone",sector:"Food and beverage",loc:"Chennai",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/16-2-1-e1703335607209.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/25.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/20.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/16.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/23.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/17.jpeg"],
  desc:"An ice cream parlour interior in Chennai, vibrant in colour and planned for a smooth customer flow. Polished stone counters and stainless steel fixtures keep the service area practical and durable.",
  scope:["Concept design","Space planning and product zones","Stone counters and steel fixtures","Civil work, carpentry, electrical and plumbing","Custom displays, seating and counters","Brand integration"]},
 {slug:"jenjum-2",name:"Jenjum",sector:"Fashion and apparel",loc:"Khan Market, Delhi",imgs:4,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/10/image00145-scaled-e1708413638399.jpeg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_20240129_111945886-Copy.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_20240126_175345202.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/10/IMG_20240129_123100897-Copy.jpg"],
  desc:"The first showroom of menswear designer Jenjum, from Arunachal Pradesh, opened in Khan Market, Delhi in collaboration with Calyx Interio. Polished wood, elegant lighting and textured surfaces frame a curated, largely monochrome collection.",
  scope:["Concept design","Space planning","Wood finishes and textured surfaces","Civil work, carpentry, electrical and plumbing","Modular shelving and counters","Brand integration"]},
 {slug:"bsc-projects-pvt-ltd-noida",name:"BSC Projects Pvt. Ltd.",sector:"Office",loc:"Noida",imgs:6,
+ photos:[
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1393.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1362.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1394.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1390.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1368.jpg",
+  "https://calyxinterio.in/wp-content/uploads/2023/11/IMG_1379.jpg"],
  desc:"A commercial office interior in Noida, planned for efficient use of space, clear workflow and collaboration between departments. Ergonomic furniture and durable finishes support a professional working day.",
  scope:["Concept design","Space planning","Durable materials and finishes","Civil work, carpentry, electrical and plumbing","Ergonomic furniture and fixtures","Brand integration"]}
 ];
@@ -742,6 +976,21 @@ var TESTIMONIALS = [
 {quote:"My anxiety about the interior of the outlet is released when I work with Calyx Interio. They work diligently and attend to every little detail.",who:"Dessange"}
 ];
 
+/* Real store walkthrough reels from Calyx Interio on Instagram, @calyxinterio.
+   Each URL verified against the account before use. */
+var FILMS = [
+{slug:"palmonas",name:"Palmonas",city:"Bangalore",
+ url:"https://www.instagram.com/reel/DbnunbtB8v-/"},
+{slug:"virgio",name:"Virgio",city:"Hyderabad",
+ url:"https://www.instagram.com/reel/DSm0VoIEtUm/"},
+{slug:"limelight",name:"Limelight Diamonds",city:"Hyderabad",
+ url:"https://www.instagram.com/reel/DODSMnHkoQ1/"}
+];
+function filmFor(slug){
+  for (var i=0;i<FILMS.length;i++) if (FILMS[i].slug===slug) return FILMS[i];
+  return null;
+}
+
 var CONTACT = {tel:"+91 9910 772 049",telHref:"tel:+919910772049",email:"projects@calyxinterio.in",
  addr:"A-5, Ground Floor, The Surya Hotel, New Friends Colony, New Delhi 110025",
  hours:"Monday to Saturday, 10am to 6pm IST"};
@@ -759,7 +1008,7 @@ function later(fn, ms){ var id = setInterval(fn, ms); timers.push(id); return id
 function clearTimers(){ timers.forEach(clearInterval); timers = []; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-function img(slug,i){ return "assets/projects/" + slug + "-" + i + ".jpg"; }
+function img(slug,i){ var p = bySlug(slug); return p && p.photos ? p.photos[i-1] : ""; }
 function bySlug(slug){ for (var i=0;i<PROJECTS.length;i++) if (PROJECTS[i].slug===slug) return PROJECTS[i]; return null; }
 function pad(n){ return (n<10?"0":"") + n; }
 function sectorCount(s){ return PROJECTS.filter(function(p){ return p.sector===s; }).length; }
@@ -821,6 +1070,28 @@ function initQuotes(){
   nums.forEach(function(b){ b.addEventListener("click", function(){ show(+b.dataset.q); }); });
   show(0);
   if (!reduced) later(function(){ show(i+1); }, 5200);
+}
+var PLAY = '<span class="play" aria-hidden="true">'
+  + '<svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.5 L19 11 L1 20.5 Z"/></svg>'
+  + 'Play<br>film</span>';
+function filmsHTML(){
+  var cards = FILMS.map(function(f){
+    return '<a class="film-card" href="' + f.url + '" target="_blank" rel="noopener"'
+      + ' aria-label="Watch the ' + esc(f.name) + ' ' + esc(f.city)
+      + ' store walkthrough film on Instagram">'
+      + '<span class="ph clip" style="display:block">'
+      + '<span class="tag-on-img">Walkthrough film</span>'
+      + '<img src="' + img(f.slug,1) + '" alt="' + esc(f.name)
+      + ' store interior, executed by Calyx Interio" loading="lazy" data-parallax="0.08">'
+      + PLAY + '</span>'
+      + '<span class="caption" style="display:block"><b>' + esc(f.name) + '</b> '
+      + '<span class="serif">' + esc(f.city) + '.</span>'
+      + '<span class="watch">Watch on Instagram &#8599;</span></span></a>';
+  }).join("");
+  return '<section class="films"><span class="pill">Store walkthroughs</span>'
+    + '<p class="serif-intro">Finished stores, walked through on film. '
+    + 'Walk through three of them with the Calyx team.</p>'
+    + '<div class="films-grid">' + cards + '</div></section>';
 }
 function stripHTML(slugs, rev){
   var figs = slugs.map(function(s){
@@ -909,7 +1180,9 @@ function viewHome(){
     + clientCol(PROJECTS.slice(half)) + '</div></section>'
 
     + '<section class="latest"><span class="pill">Latest projects</span>'
-    + '<div class="latest-grid">' + latest + '</div></section>';
+    + '<div class="latest-grid">' + latest + '</div></section>'
+
+    + filmsHTML();
 
   foot.innerHTML = footerHTML(giantLink("#/work", "See work", "mokobara"));
   initHero(heroSlugs.length);
@@ -1161,6 +1434,16 @@ function viewProject(slug){
     + (p.imgs===1?" published photograph":" published photographs") + '</span></div>'
     + '</div><div><p class="statement">' + esc(firstSentence) + '</p>'
     + '<p class="desc">' + esc(p.desc) + '</p></div></section>'
+
+    + (filmFor(p.slug)
+      ? '<a class="proj-film" href="' + filmFor(p.slug).url + '" target="_blank" rel="noopener"'
+        + ' aria-label="Watch the ' + esc(p.name) + ' store walkthrough film on Instagram">'
+        + '<span class="ph clip" style="display:block">'
+        + '<span class="tag-on-img">Walkthrough film, ' + esc(filmFor(p.slug).city) + '</span>'
+        + '<img src="' + img(p.slug,2) + '" alt="' + esc(p.name)
+        + ' store interior, executed by Calyx Interio" loading="lazy" data-parallax="0.08">'
+        + PLAY + '</span></a>'
+      : '')
 
     + '<section class="proj-body"><div class="acc">'
     + accItem("The scope", '<ul>' + p.scope.map(function(s){
@@ -1436,7 +1719,7 @@ function scrollTick(){
     document.querySelectorAll(".word-reveal").forEach(function(el){
       var r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
-      var prog = (vh * 0.92 - r.top) / (r.height + vh * 0.35);
+      var prog = (vh * 0.96 - r.top) / (r.height * 0.72 + vh * 0.22);
       prog = Math.max(0, Math.min(1, prog));
       var ws = el.querySelectorAll(".w"), n = Math.floor(prog * ws.length);
       ws.forEach(function(w,i){ w.style.opacity = i < n ? "1" : ""; });
@@ -1450,7 +1733,7 @@ function scrollTick(){
     document.querySelectorAll(".client-row").forEach(function(el){
       var r = el.getBoundingClientRect();
       var d = Math.abs(r.top + r.height/2 - vh * 0.55) / vh;
-      el.style.opacity = Math.max(0.45, 1 - d * 0.65).toFixed(2);
+      el.style.opacity = Math.max(0.78, 1 - d * 0.32).toFixed(2);
     });
     var stage = document.getElementById("heroStage");
     if (stage){
