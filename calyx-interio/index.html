@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Calyx Interio. Turnkey interior execution for retail brands, established 2014 in New Delhi. Outlets from 300 to 30,000 sq ft, one accountable team from drawing to handover.">
+<link rel="icon" href="data:,">
+<title>Calyx Interio. We Build Stores.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark stamp: shed-architecture reference build, Calyx content. Critique: type and blue carry it, photos carry colour. Waiver: pill uppercase labels and section numbers are the reference site's observed label treatment, user asked for that architecture. */
+:root{
+  --paper:#ffffff; --ink:#161616; --blue:#2e00ff; --blue-deep:#1d00b8;
+  --cream:#f6f2e7; --sky:#cfe6ff; --grey:#e9e9e7; --line:rgba(22,22,22,.28);
+  --line-w:rgba(255,255,255,.45);
+  --display:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  --pad:14px; --head-h:66px;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.45;overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--blue);color:var(--cream)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.blue-sec :focus-visible,.menu :focus-visible{outline-color:var(--cream)}
+h1,h2,h3,p{margin:0}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- header, Shed pattern: wordmark, centre pill, + MENU ---------- */
+header{position:fixed;inset:0 0 auto 0;height:var(--head-h);z-index:60;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:10px var(--pad) 0;pointer-events:none;color:var(--ink);
+  transition:color .45s var(--ease)}
+header>*{pointer-events:auto}
+body[data-view="services"] header,body[data-view="about"] header,
+body[data-view="contact"] header{color:var(--blue)}
+body.menu-open header{color:var(--cream)}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:36px;line-height:.9;
+  letter-spacing:-.03em;padding:2px 6px 8px 0}
+.head-pill{margin-top:6px;border:1px solid currentColor;border-radius:999px;
+  padding:5px 14px 6px;font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;white-space:nowrap;min-height:32px;
+  display:inline-flex;align-items:center;transition:background .3s,color .3s}
+a.head-pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+body[data-view="services"] a.head-pill:hover,body[data-view="about"] a.head-pill:hover,
+body[data-view="contact"] a.head-pill:hover{background:var(--blue);border-color:var(--blue)}
+.menu-btn{font-family:var(--display);font-weight:800;font-size:29px;line-height:1;
+  letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:2px 0 8px 10px}
+.menu-btn .plus{font-weight:300;font-size:30px;display:inline-block;
+  transition:transform .5s var(--ease)}
+body.menu-open .menu-btn .plus{transform:rotate(45deg)}
+.menu-btn .menu-word{overflow:hidden;display:inline-block}
+.menu-btn .menu-word span{display:inline-block;transition:transform .45s var(--ease)}
+.menu-btn:hover .menu-word span{transform:translateY(-3px)}
+
+/* ---------- menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:55;background:var(--blue);color:var(--cream);
+  clip-path:inset(0 0 100% 0);visibility:hidden;
+  transition:clip-path .75s var(--ease-io),visibility 0s .75s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:calc(var(--head-h) + 10px) var(--pad) 26px}
+body.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible;
+  transition:clip-path .75s var(--ease-io)}
+.menu nav{display:flex;flex-direction:column}
+.menu nav a{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(46px,9.5vw,128px);line-height:.94;letter-spacing:-.035em;
+  display:flex;align-items:baseline;gap:18px;padding:2px 0;width:fit-content;
+  opacity:0;transform:translateY(56px)}
+.menu nav a small{font-family:var(--body);font-weight:500;font-size:13px;
+  letter-spacing:.05em;opacity:.75}
+.menu nav a:hover{color:var(--sky)}
+body.menu-open .menu nav a{opacity:1;transform:none;
+  transition:opacity .6s var(--ease),transform .7s var(--ease),color .25s}
+body.menu-open .menu nav a:nth-child(1){transition-delay:.16s,.16s,0s}
+body.menu-open .menu nav a:nth-child(2){transition-delay:.23s,.23s,0s}
+body.menu-open .menu nav a:nth-child(3){transition-delay:.3s,.3s,0s}
+body.menu-open .menu nav a:nth-child(4){transition-delay:.37s,.37s,0s}
+body.menu-open .menu nav a:nth-child(5){transition-delay:.44s,.44s,0s}
+.menu-foot{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 44px;
+  font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.menu-foot a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- route wipe + cursor follower ---------- */
+.wipe{position:fixed;inset:0;z-index:80;background:var(--blue);pointer-events:none;
+  clip-path:inset(100% 0 0 0)}
+.wipe.go{animation:wipe .82s var(--ease-io) forwards}
+@keyframes wipe{0%{clip-path:inset(100% 0 0 0)}45%,55%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(0 0 100% 0)}}
+.follower{position:fixed;left:0;top:0;z-index:70;width:76px;height:76px;border-radius:50%;
+  background:var(--blue);color:var(--cream);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.4);
+  transition:opacity .3s var(--ease)}
+.follower.on{opacity:1}
+.preview{position:fixed;left:0;top:0;z-index:65;width:320px;height:224px;pointer-events:none;
+  overflow:hidden;opacity:0;transform:translate(-50%,-58%) scale(.92) rotate(-1.5deg);
+  transition:opacity .35s var(--ease)}
+.preview.on{opacity:1}
+.preview img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- shared Shed devices ---------- */
+.pill{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:999px;
+  padding:3px 11px 4px;font-size:12px;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;line-height:1.3}
+.pill.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.fill-ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.u-link{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:19px;letter-spacing:.01em;display:inline-block;padding:10px 0 4px;
+  border-bottom:1px solid currentColor;transition:color .3s,border-color .3s}
+.u-link:hover{color:var(--blue);border-bottom-color:transparent}
+.blue-sec .u-link:hover{color:var(--sky)}
+.serif{font-family:var(--serif);font-weight:400}
+.huge{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  letter-spacing:-.035em;line-height:.9;overflow-wrap:break-word}
+.statement{font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-height:1.02}
+.statement .w{opacity:.24;transition:opacity .25s linear}
+.no-anim .statement .w{opacity:1}
+.ph{overflow:hidden;background:var(--grey);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.js-anim .clip{clip-path:inset(12% 6% 12% 6%)}
+.js-anim .clip.in{clip-path:inset(0 0 0 0);transition:clip-path 1.15s var(--ease)}
+.js-anim .rise{opacity:0;transform:translateY(44px)}
+.js-anim .rise.in{opacity:1;transform:none;
+  transition:opacity .9s var(--ease),transform .95s var(--ease)}
+.js-anim .line-mask{overflow:hidden;display:block}
+.js-anim .line-mask>span{display:block;transform:translateY(110%)}
+.js-anim .in .line-mask>span,.js-anim .line-mask.in>span{transform:none;
+  transition:transform 1s var(--ease)}
+
+/* ---------- home hero: small centred image that opens up ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--head-h) + 18px) var(--pad) 30px;position:relative}
+.hero-stage{position:relative;margin:0 auto;width:min(860px,74vw);aspect-ratio:16/10}
+.hero-stage .slide{position:absolute;inset:0;overflow:hidden;background:var(--grey);
+  clip-path:inset(0 0 0 0);opacity:0;transition:clip-path 1.2s var(--ease-io),opacity .2s}
+.hero-stage .slide{visibility:hidden;pointer-events:none}
+.hero-stage .slide.active{opacity:1;z-index:2;visibility:visible;pointer-events:auto}
+.hero-stage .slide.leaving{visibility:visible}
+.hero-stage .slide.leaving{opacity:1;z-index:1}
+.hero-stage .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.hero-stage .slide.active img{animation:heroZoom 5.2s var(--ease) forwards}
+@keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero h1{font-size:clamp(58px,13.5vw,205px);text-align:center;position:relative;z-index:3;
+  margin-top:-.42em;pointer-events:none}
+.hero h1 .thin{font-weight:800}
+.hero-sub{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  margin-top:26px;flex-wrap:wrap}
+.hero-sub .serif{font-size:clamp(19px,2.2vw,27px);max-width:34ch;line-height:1.25}
+.hero-dots{display:flex;gap:8px}
+.hero-dots button{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;
+  font-size:12px;font-weight:600;transition:background .3s,color .3s}
+.hero-dots button.on{background:var(--ink);color:#fff}
+.scroll-cue{font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  display:flex;align-items:center;gap:8px;min-height:40px}
+.scroll-cue i{display:block;width:1px;height:34px;background:var(--ink);transform-origin:top;
+  animation:cue 2.2s var(--ease-io) infinite}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- introduction ---------- */
+.intro{padding:9vh var(--pad) 7vh}
+.intro .pill{margin-bottom:7vh}
+.intro .statement{font-size:clamp(34px,5.6vw,86px);max-width:19.5ch}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px 56px;margin-top:7vh;
+  border-top:1px solid var(--line);padding-top:16px;font-size:14px;
+  text-transform:uppercase;letter-spacing:.03em}
+.intro-meta b{font-family:var(--display);font-weight:800}
+
+/* ---------- split image + side column ---------- */
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;
+  padding:0 var(--pad)}
+.split .ph{aspect-ratio:16/10}
+.split .ph img{transform:scale(1.16)}
+.split-side{border-left:1px solid var(--line);margin-left:14px;padding:6px 0 6px 18px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.split-side p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;max-width:30ch}
+.circle-badge{width:104px;height:104px;border-radius:50%;background:var(--blue);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.35;
+  transition:transform .5s var(--ease),background .3s}
+.circle-badge:hover{transform:scale(1.1) rotate(-6deg);background:var(--blue-deep)}
+
+/* ---------- blue sector section ---------- */
+.blue-sec{background:var(--blue);color:#fff;margin-top:11vh;padding:22px var(--pad) 8vh}
+.blue-sec .serif-intro{font-family:var(--serif);font-size:clamp(21px,2.3vw,31px);
+  line-height:1.28;max-width:27ch;margin:5vh 0 26px}
+.sector-list{margin-top:8vh}
+.sector-row{display:flex;align-items:baseline;gap:20px;width:100%;text-align:left;
+  border-top:1px solid var(--line-w);padding:6px 0 10px;color:#fff;position:relative}
+.sector-row:last-child{border-bottom:1px solid var(--line-w)}
+.sector-row .num{font-size:14px;font-weight:600;letter-spacing:.05em;min-width:34px}
+.sector-row .word{position:relative;font-family:var(--display);font-weight:900;
+  text-transform:uppercase;letter-spacing:-.035em;line-height:.94;
+  font-size:clamp(30px,min(8.6vw,calc(148vw / var(--chars,8))),132px);white-space:nowrap}
+.sector-row .word .fill-t{position:absolute;inset:0;color:var(--sky);
+  clip-path:inset(0 calc(100% - var(--fill,0%)) 0 0);pointer-events:none}
+.sector-row .count{margin-left:auto;font-size:13px;text-transform:uppercase;
+  letter-spacing:.05em;opacity:.85;white-space:nowrap;padding-bottom:10px}
+.sector-row:hover .word{color:var(--sky)}
+.sector-row:hover .num{color:var(--sky)}
+
+/* ---------- selected clients ---------- */
+.clients{padding:11vh var(--pad) 4vh}
+.clients-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  margin-top:9vh}
+.clients-col:first-child{padding-right:26px}
+.clients-col:last-child{border-left:1px solid var(--line);padding-left:26px}
+.client-row{display:flex;align-items:baseline;gap:14px;padding:3px 0;min-height:44px;
+  font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-height:1.04;
+  font-size:clamp(27px,3.5vw,54px);transition:color .25s,transform .45s var(--ease)}
+.client-row .see{font-family:var(--body);font-weight:500;font-size:12.5px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--blue);white-space:nowrap;
+  opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--ease)}
+.client-row:hover{color:var(--blue);transform:translateX(10px)}
+.client-row:hover .see,.client-row:focus-visible .see{opacity:1;transform:none}
+
+/* ---------- latest projects ---------- */
+.latest{padding:9vh var(--pad) 2vh}
+.latest-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;
+  margin-top:6vh;align-items:start}
+.latest-card{display:block}
+.latest-card .ph{aspect-ratio:4/3}
+.latest-card:nth-child(2){margin-top:12vh}
+.latest-card:nth-child(2) .ph{aspect-ratio:4/4.4}
+.latest-card .ph img{transform:scale(1.14);transition:transform 1s var(--ease)}
+.latest-card:hover .ph img{transform:scale(1.04)}
+.tag-on-img{position:absolute;left:14px;top:14px;z-index:2;background:#fff;color:var(--ink);
+  border-radius:999px;padding:3px 11px 4px;font-size:12px;font-weight:500;
+  letter-spacing:.04em;text-transform:uppercase}
+.caption{text-align:center;padding:20px 8% 0;font-size:clamp(17px,1.6vw,21px);line-height:1.35}
+.caption b{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.caption .serif{font-size:1.06em}
+
+/* ---------- page heroes (services, work, about, contact) ---------- */
+.page-hero{padding:calc(var(--head-h) + 7vh) var(--pad) 5vh;text-align:center}
+.page-hero h1{font-size:clamp(56px,12.5vw,196px)}
+.page-hero.blue h1{color:var(--blue)}
+.page-hero .serif{font-size:clamp(20px,2.4vw,31px);line-height:1.3;
+  max-width:36ch;margin:34px auto 0}
+.page-hero .pill{margin-bottom:4vh}
+
+/* ---------- marquee collage strip ---------- */
+.strip{overflow:hidden;padding:2vh 0}
+.strip-track{display:flex;gap:12px;width:max-content;animation:marquee 46s linear infinite}
+.strip.rev .strip-track{animation-direction:reverse}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip figure{margin:0;height:250px;flex:none;overflow:hidden;background:var(--grey)}
+.strip figure:nth-child(odd){height:310px;margin-top:34px}
+.strip img{height:100%;width:auto;object-fit:cover}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- services ---------- */
+.specialism{padding:8vh var(--pad) 4vh;color:var(--blue)}
+.specialism .statement{font-size:clamp(34px,5.4vw,82px);max-width:20ch;margin-top:6vh}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:7vh var(--pad) 9vh;color:var(--blue)}
+.col{padding-right:26px;display:flex;flex-direction:column}
+.col + .col{border-left:1px solid var(--blue);padding-left:26px}
+.col .serif{font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin-top:20px;max-width:30ch}
+.col .col-big{margin-top:auto;padding-top:9vh;font-family:var(--display);font-weight:700;
+  letter-spacing:-.028em;line-height:1.04;font-size:clamp(28px,3vw,46px)}
+.big-list{margin-top:9vh;display:flex;flex-direction:column;align-items:flex-start}
+.big-list .item{font-family:var(--display);font-weight:700;letter-spacing:-.028em;
+  line-height:1.08;font-size:clamp(27px,2.9vw,45px);text-align:left;color:var(--blue);
+  padding:2px 0;min-height:44px;transition:color .25s,transform .4s var(--ease)}
+.big-list .item:hover{color:var(--blue-deep);transform:translateX(8px)}
+.big-list .item .plus-sm{font-weight:300;font-size:.62em;vertical-align:.32em;margin-left:8px;
+  display:inline-block;transition:transform .4s var(--ease)}
+.big-list .item.open .plus-sm{transform:rotate(45deg)}
+.svc-panel{overflow:hidden;max-height:0;transition:max-height .65s var(--ease-io)}
+.svc-panel-inner{padding:14px 0 26px;max-width:42ch}
+.svc-panel p{font-family:var(--serif);font-size:19px;line-height:1.4;color:var(--ink)}
+.svc-panel ul{margin:14px 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.svc-panel li{border:1px solid var(--blue);color:var(--blue);border-radius:999px;
+  padding:3px 11px 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.svc-panel .u-link{font-size:16px;color:var(--blue)}
+
+/* ---------- why calyx + mantra ---------- */
+.why{background:var(--blue);color:var(--cream);padding:9vh var(--pad) 10vh}
+.why h2{font-size:clamp(56px,11vw,172px)}
+.why .serif{font-size:clamp(19px,2vw,26px);line-height:1.35;max-width:34ch;margin-top:30px}
+.why .mantra{font-family:var(--display);font-weight:700;letter-spacing:-.028em;
+  line-height:1.04;font-size:clamp(32px,4.9vw,74px);margin-top:13vh;max-width:24ch}
+.why .mantra .w{opacity:.3}
+.no-anim .why .mantra .w{opacity:1}
+
+/* ---------- quote carousel ---------- */
+.quotes{padding:12vh 0 9vh;overflow:hidden}
+.quotes-view{overflow:hidden}
+.quotes-track{display:flex;transition:transform .95s var(--ease-io)}
+.quote-slide{flex:0 0 100%;padding:0 9vw;text-align:center}
+.quote-slide blockquote{margin:0;font-family:var(--display);font-weight:900;
+  text-transform:uppercase;letter-spacing:-.03em;line-height:.99;color:var(--blue);
+  font-size:clamp(30px,4.9vw,76px)}
+.quote-slide figcaption{margin-top:34px;color:var(--blue);font-size:16px}
+.quote-nums{display:flex;gap:10px;justify-content:center;margin-top:6vh}
+.quote-nums button{width:52px;height:52px;border:1px solid var(--blue);border-radius:50%;
+  color:var(--blue);font-size:16px;font-weight:500;transition:background .3s,color .3s,transform .3s}
+.quote-nums button:hover{transform:scale(1.08)}
+.quote-nums button.on{background:var(--blue);color:#fff}
+
+/* ---------- work index ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:2vh var(--pad) 4vh}
+.filter-btn{border:1px solid var(--ink);border-radius:999px;padding:8px 16px 9px;
+  font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  min-height:40px;transition:background .3s,color .3s}
+.filter-btn:hover{background:var(--grey)}
+.filter-btn.on{background:var(--ink);color:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search input{border:0;border-bottom:1px solid var(--ink);background:none;
+  font:inherit;font-size:17px;padding:9px 2px;min-height:44px;width:210px;border-radius:0}
+.search input::placeholder{color:rgba(22,22,22,.55)}
+.work-count{padding:0 var(--pad) 18px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 14px;
+  padding:0 var(--pad) 6vh}
+.work-card{display:block}
+.work-card .ph{aspect-ratio:4/3.1}
+.work-card .ph img{transform:scale(1.13);transition:transform 1s var(--ease)}
+.work-card:hover .ph img{transform:scale(1.03)}
+.work-card .caption{padding-top:16px}
+.view-toggle{position:sticky;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:40;display:flex;justify-content:center;padding:10px 0 26px;pointer-events:none}
+.view-toggle .shell{pointer-events:auto;display:flex;background:#fff;border:1px solid var(--ink);
+  border-radius:999px;padding:4px}
+.view-toggle button{border-radius:999px;padding:11px 30px;font-family:var(--display);
+  font-weight:700;text-transform:uppercase;font-size:16px;letter-spacing:.02em;min-height:46px;
+  transition:background .35s,color .35s}
+.view-toggle button.on{background:var(--ink);color:#fff}
+.index-list{padding:0 var(--pad) 8vh}
+.index-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:baseline;
+  border-top:1px solid var(--line);padding:12px 0;min-height:56px;
+  transition:color .25s,transform .4s var(--ease)}
+.index-row:last-child{border-bottom:1px solid var(--line)}
+.index-row .nm{font-family:var(--display);font-weight:700;letter-spacing:-.025em;
+  font-size:clamp(24px,3vw,42px);line-height:1.05}
+.index-row .mt{font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.index-row:hover{color:var(--blue);transform:translateX(10px)}
+.empty{padding:10vh var(--pad) 14vh;text-align:center}
+.empty .huge{font-size:clamp(44px,8vw,110px);color:var(--blue)}
+.empty p{font-family:var(--serif);font-size:22px;margin:24px auto 8px;max-width:36ch}
+
+/* ---------- project detail ---------- */
+.proj-hero{padding:calc(var(--head-h) + 7vh) var(--pad) 0;text-align:center}
+.proj-hero h1{font-size:clamp(48px,10.5vw,164px)}
+.proj-hero h1.long{font-size:clamp(38px,7.6vw,118px)}
+.proj-hero .serif{font-size:clamp(20px,2.4vw,30px);margin:30px auto 6vh;max-width:40ch;line-height:1.3}
+.proj-hero-img{margin:0 calc(var(--pad) * -1)}
+.proj-hero-img .ph{aspect-ratio:16/8.2;cursor:pointer}
+.proj-hero-img .ph img{transform:scale(1.16)}
+.proj-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:26px;
+  padding:10vh var(--pad) 6vh}
+.meta-item{margin-bottom:30px}
+.meta-item small{display:block;font-size:12.5px;text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:5px}
+.meta-item span{font-size:18px;line-height:1.35}
+.proj-meta .statement{font-size:clamp(28px,3.6vw,54px);max-width:22ch}
+.proj-meta .desc{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);
+  line-height:1.45;max-width:52ch;margin-top:34px}
+.proj-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:26px;
+  padding:4vh var(--pad) 8vh;align-items:start}
+.acc{border-top:1px solid var(--ink)}
+.acc-item{border-bottom:1px solid var(--ink)}
+.acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  text-align:left;font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(22px,2.2vw,31px);padding:16px 0;min-height:60px}
+.acc-head .circ{flex:none;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:300;font-size:20px;
+  transition:transform .45s var(--ease),background .3s,color .3s}
+.acc-item.open .circ{transform:rotate(45deg);background:var(--ink);color:#fff}
+.acc-panel{overflow:hidden;max-height:0;transition:max-height .65s var(--ease-io)}
+.acc-panel-inner{padding:2px 0 26px;font-size:16.5px;line-height:1.5;max-width:44ch}
+.acc-panel ul{margin:0;padding:0;list-style:none}
+.acc-panel li{padding:7px 0;border-top:1px solid var(--line)}
+.acc-panel li:first-child{border-top:0}
+.gallery{display:flex;flex-direction:column;gap:14px}
+.gallery figure{margin:0;cursor:pointer}
+.gallery .ph{aspect-ratio:16/10}
+.gallery figure:nth-child(2){width:72%;margin-left:auto}
+.gallery figure:nth-child(2) .ph{aspect-ratio:4/3}
+.gallery figure:nth-child(4){width:82%}
+.gallery figure:nth-child(4) .ph{aspect-ratio:4/3}
+.gallery .ph img{transform:scale(1.14);transition:transform 1s var(--ease)}
+.gallery figure:hover .ph img{transform:scale(1.04)}
+.gallery figcaption{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:9px}
+.next-proj{padding:8vh var(--pad) 4vh;border-top:1px solid var(--line)}
+.next-proj .pill{margin-bottom:26px}
+
+/* ---------- giant footer link + footer ---------- */
+.giant-link{display:flex;align-items:center;gap:.18em;font-family:var(--display);
+  font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;
+  font-size:clamp(50px,10.6vw,168px);padding:4vh 0 2vh;overflow-wrap:break-word}
+.giant-link .thumb{flex:none;width:1.55em;height:.92em;overflow:hidden;background:var(--grey);
+  transition:width .7s var(--ease)}
+.giant-link .thumb img{width:100%;height:100%;object-fit:cover}
+.giant-link:hover .thumb{width:2.3em}
+.giant-link .arrow{flex:none;width:.78em;height:.78em;margin-left:auto;
+  transition:transform .55s var(--ease)}
+.giant-link:hover .arrow{transform:translateX(.14em)}
+.giant-link:hover{color:var(--blue)}
+.next-proj .giant-link:hover{color:var(--blue)}
+footer{padding:16vh var(--pad) 26px}
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;
+  font-size:14.5px;text-transform:uppercase;letter-spacing:.03em;line-height:1.5}
+.foot-cols a{display:block;padding:5px 0;width:fit-content}
+.foot-cols a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.foot-cols .lab{opacity:.55;margin-bottom:8px}
+footer .giant-link{margin-top:9vh}
+.foot-base{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:16px;margin-top:26px;
+  font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+body[data-view="services"] footer,body[data-view="about"] footer,
+body[data-view="contact"] footer{color:var(--blue)}
+body[data-view="services"] .foot-cols a:hover,body[data-view="about"] .foot-cols a:hover,
+body[data-view="contact"] .foot-cols a:hover{color:var(--blue-deep)}
+
+/* ---------- about + contact ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  margin:6vh var(--pad);border-top:1px solid var(--blue);border-bottom:1px solid var(--blue);
+  color:var(--blue)}
+.fact{padding:26px 20px 30px 0}
+.fact + .fact{border-left:1px solid var(--blue);padding-left:20px}
+.fact b{display:block;font-family:var(--display);font-weight:900;letter-spacing:-.03em;
+  font-size:clamp(34px,4.4vw,66px);line-height:.95}
+.fact span{display:block;margin-top:10px;font-size:13.5px;text-transform:uppercase;letter-spacing:.04em}
+.process{padding:8vh var(--pad)}
+.process-row{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.4fr);gap:22px;
+  border-top:1px solid var(--line);padding:26px 0;align-items:start}
+.process-row:last-child{border-bottom:1px solid var(--line)}
+.process-row .no{font-family:var(--display);font-weight:900;font-size:clamp(30px,3.4vw,50px);
+  color:var(--blue);line-height:1}
+.process-row h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;
+  font-size:clamp(24px,2.6vw,38px);line-height:1.05}
+.process-row p{font-family:var(--serif);font-size:19px;line-height:1.45;max-width:48ch}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;
+  padding:5vh var(--pad) 8vh}
+.contact-facts .meta-item span{font-size:20px}
+.contact-facts a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.field{margin-bottom:30px}
+.field label{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid var(--ink);
+  background:none;font:inherit;font-size:20px;padding:10px 2px 12px;border-radius:0;min-height:48px}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--blue)}
+.field .err{display:none;color:var(--blue);font-size:14px;margin-top:7px;font-weight:500}
+.field.bad input,.field.bad select,.field.bad textarea{border-bottom-color:var(--blue)}
+.field.bad .err{display:block}
+.form-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;
+  border:1px solid var(--blue);border-radius:999px;padding:15px 32px;min-height:54px;
+  font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:16px;
+  letter-spacing:.02em;transition:background .3s,color .3s,transform .35s var(--ease)}
+.btn:hover{background:var(--blue-deep);transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.form-note{font-family:var(--serif);font-size:18px;margin-top:22px;max-width:46ch;line-height:1.4}
+.form-status{margin-top:18px;font-weight:600;color:var(--blue);min-height:24px}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:90;background:var(--ink);color:var(--cream);
+  display:flex;flex-direction:column;clip-path:inset(50% 0 50% 0);visibility:hidden;
+  transition:clip-path .7s var(--ease-io),visibility 0s .7s}
+.lightbox.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .7s var(--ease-io)}
+.lb-top{display:flex;justify-content:space-between;align-items:center;
+  padding:16px var(--pad);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;
+  padding:0 var(--pad);min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-bottom{display:flex;justify-content:space-between;align-items:center;
+  padding:16px var(--pad) calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lb-btn{width:56px;height:56px;border:1px solid var(--cream);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  transition:background .3s,color .3s}
+.lb-btn:hover{background:var(--cream);color:var(--ink)}
+.lb-close{border:1px solid var(--cream);border-radius:999px;padding:10px 20px;min-height:44px;
+  text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.lb-close:hover{background:var(--cream);color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .three-col{grid-template-columns:1fr}
+  .col{padding:0 0 44px}
+  .col + .col{border-left:0;border-top:1px solid var(--blue);padding:44px 0}
+  .col .col-big{margin-top:44px;padding-top:0}
+  .big-list{margin-top:44px}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(3){border-left:0;padding-left:0}
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  :root{--head-h:58px}
+  .wordmark{font-size:30px}
+  .head-pill{display:none}
+  .menu-btn{font-size:22px}
+  .hero-stage{width:88vw}
+  .hero h1{font-size:17.5vw}
+  .split{grid-template-columns:1fr}
+  .split-side{border-left:0;margin-left:0;padding:22px 0 0}
+  .clients-grid{grid-template-columns:1fr;margin-top:6vh}
+  .clients-col:first-child{padding-right:0}
+  .clients-col:last-child{border-left:0;padding-left:0}
+  .client-row .see{opacity:1;transform:none}
+  .latest-grid{grid-template-columns:1fr}
+  .latest-card:nth-child(2){margin-top:0}
+  .sector-row .count{display:none}
+  .work-grid{grid-template-columns:1fr;gap:38px}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1}
+  .proj-meta,.proj-body,.contact-grid{grid-template-columns:1fr}
+  .gallery figure:nth-child(2),.gallery figure:nth-child(4){width:100%}
+  .process-row{grid-template-columns:56px 1fr}
+  .process-row p{grid-column:2}
+  form .row{grid-template-columns:1fr;gap:0}
+  .index-row{grid-template-columns:minmax(0,1fr) auto}
+  .index-row .mt.loc{display:none}
+  .strip figure{height:180px}
+  .strip figure:nth-child(odd){height:225px}
+  .quote-slide{padding:0 20px}
+  .preview,.follower{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
+    transition-duration:.001s!important}
+  .js-anim .clip,.js-anim .rise{clip-path:none;opacity:1;transform:none}
+  .js-anim .line-mask>span{transform:none}
+  .statement .w,.why .mantra .w{opacity:1}
+  .strip-track{animation:none}
+}
+</style>
+</head>
+<body data-view="home">
+<header>
+  <a class="wordmark" href="#/" aria-label="Calyx Interio, home">Calyx.</a>
+  <span id="headPill"></span>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+    <span class="plus" aria-hidden="true">+</span><span class="menu-word"><span>Menu</span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="#/"><small>01</small>Home</a>
+    <a href="#/services"><small>02</small>Services</a>
+    <a href="#/work"><small>03</small>Work</a>
+    <a href="#/about"><small>04</small>About</a>
+    <a href="#/contact"><small>05</small>Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:projects@calyxinterio.in">projects@calyxinterio.in</a>
+    <a href="tel:+919910772049">+91 9910 772 049</a>
+    <span>New Friends Colony, New Delhi</span>
+  </div>
+</div>
+
+<main id="app"></main>
+<div id="foot"></div>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="follower" id="follower" aria-hidden="true">View</div>
+<div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photographs" aria-hidden="true" inert>
+  <div class="lb-top"><span id="lbTitle"></span><span id="lbCount"></span></div>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-bottom">
+    <button class="lb-btn" id="lbPrev" aria-label="Previous photograph">&#8592;</button>
+    <button class="lb-close" id="lbClose">Close</button>
+    <button class="lb-btn" id="lbNext" aria-label="Next photograph">&#8594;</button>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:110px 20px 60px;max-width:760px">
+    <h1>Calyx Interio</h1>
+    <p>Turnkey interior execution for retail brands. Established 2014, based in New Delhi.
+    Outlets from 300 to 30,000 sq ft, one accountable team from drawing to handover.</p>
+    <p>Projects include New Age Diamonds, Palmonas, Tribe by Croma, FILA, Mamaearth,
+    Duroflex, SleepyCat, Mokobara, Dessange Paris and 20 more brands.</p>
+    <p>Contact: <a href="mailto:projects@calyxinterio.in">projects@calyxinterio.in</a>,
+    <a href="tel:+919910772049">+91 9910 772 049</a>, A-5, Ground Floor, The Surya Hotel,
+    New Friends Colony, New Delhi 110025. Monday to Saturday, 10am to 6pm IST.</p>
+  </div>
+</noscript>
+
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduced) document.documentElement.classList.add("js-anim");
+else document.documentElement.classList.add("no-anim");
+
+var SECTORS = ["Jewellery","Fashion and apparel","Beauty and wellness","Food and beverage",
+  "Home and sleep","Kids and family","Lifestyle and travel","Electronics","Office"];
+
+var PROJECTS = [
+{slug:"new-age-diamods",name:"New Age Diamonds",sector:"Jewellery",loc:"Ludhiana, Punjab",imgs:6,
+ desc:"A lab grown diamond store in Ludhiana, planned around secure glass showcases and a calm circulation path. Polished marble, glass and metal finishes carry the room, and warm focused lighting is set to bring out the stones rather than the ceiling.",
+ scope:["Concept design and store layout","Display zones and secure counters","Marble, glass and metal finishes","Lighting design","Civil work, electrical and custom furniture","Signage and brand integration"]},
+{slug:"prime-road-office",name:"Prime Road",sector:"Office",loc:"Avadi, Chennai",imgs:6,
+ desc:"A complete office interior in Avadi, Chennai, for a road marking materials company. Workstations, meeting rooms and a lounge are zoned for daily workflow, with glass partitions, laminated surfaces and layered task lighting throughout.",
+ scope:["Office design concept","Space planning and zoning","Glass partitions and finishes","Custom workstations and storage","Ambient and task lighting","Civil work, electrical, branding and signage"]},
+{slug:"palmonas",name:"Palmonas",sector:"Jewellery",loc:"Pune",imgs:6,
+ desc:"A fine jewellery store in Pune, built as a complete turnkey interior. Custom display units, marble and glass finishes and a measured lighting scheme keep attention on the pieces, while the layout gives customers a clear path through the store.",
+ scope:["Store design and layout","Custom display counters and wall units","Marble flooring and glass showcases","Ambient lighting","Civil work, electrical and custom furniture","Signage and brand integration"]},
+{slug:"virgio",name:"Virgio",sector:"Fashion and apparel",loc:"Vashi, Mumbai",imgs:6,
+ desc:"A womenswear store in Vashi, Mumbai, for a brand built on sustainable and circular fashion. Laminated wood, glass shelving and metal rails present the collections plainly, with display zones arranged for an easy walk through the floor.",
+ scope:["Store design concept","Display zones and circulation","Laminated wood, glass and metal finishes","Custom racks, wall panels and counters","Layered lighting","Civil work, electrical, furniture and signage"]},
+{slug:"sleepycat",name:"SleepyCat",sector:"Home and sleep",loc:"Chennai",imgs:6,
+ desc:"A SleepyCat experience store where customers can test mattresses, pillows and bedding before they buy. Soft textures, natural wood and warm light set a restful tone, with product zones and a consultation area planned into the floor. The project page also records the brands first experience store at Ghitorni, Delhi.",
+ scope:["Concept design","Space planning and product zones","Soft textures and wood finishes","Civil work, carpentry, electrical and plumbing","Custom display units and seating","Brand integration"]},
+{slug:"limelight",name:"Limelight Diamonds",sector:"Jewellery",loc:"Himayat Nagar, Hyderabad",imgs:6,
+ desc:"A diamond jewellery outlet in Himayat Nagar, Hyderabad, designed for a considered, unhurried purchase. Marble, glass and metallic accents form the material palette, and bespoke showcases present each collection under focused light.",
+ scope:["Concept design","Layout for comfort and privacy","Marble, glass and metallic finishes","Civil work, lighting and carpentry","Bespoke showcases and fixtures","Brand detailing"]},
+{slug:"aukera",name:"Aukera",sector:"Jewellery",loc:"Gaur City, Noida, and more",imgs:6,
+ desc:"A grown diamond jewellery store with an arched glass entrance and a quiet ivory interior. Custom showcases, marble and metal finishes and soft, even lighting give the collections room to be seen properly, from the first drawing to handover.",
+ scope:["Concept design","Space planning","Marble, glass and metal materials","Civil work, carpentry, electrical and plumbing","Custom showcases and fixtures","Brand integration"]},
+{slug:"the-pant-project",name:"The Pant Project",sector:"Fashion and apparel",loc:"Ahmedabad",imgs:6,
+ desc:"A made to measure trousers and menswear store in Ahmedabad. The interior is precise and contemporary, with custom furniture balanced between function and restraint, in keeping with a brand built on tailored fit.",
+ scope:["Concept design","Space planning","Durable, tailored materials","Civil work, carpentry, electrical and plumbing","Custom furniture and fixtures","Brand integration"]},
+{slug:"gynoveda",name:"Gynoveda",sector:"Beauty and wellness",loc:"Ghaziabad and Lucknow, and more",imgs:6,
+ desc:"A womens health and wellness outlet, welcoming in tone and planned for a clear flow of customers and staff. Materials were chosen with the brands natural positioning in mind, and the identity is carried through the interior without shouting.",
+ scope:["Concept design","Space planning","Considered material selection","Civil work, carpentry, electrical and plumbing","Custom furniture elements","Brand integration"]},
+{slug:"tribe-by-croma",name:"Tribe by Croma",sector:"Electronics",loc:"Dwarka, Delhi, and six more cities",imgs:6,
+ desc:"Electronics retail for Cromas Tribe format, executed across Dewas, Dwarka in Delhi, Gota in Ahmedabad, Mehsana, Palanpur, Vastral and Jabalpur, among other locations. A tech led interior with interactive product zones and a layout that keeps customer flow moving.",
+ scope:["Store design","Layout and product zones","Durable premium materials","Carpentry, electrical, plumbing and lighting","Custom furniture","Brand storytelling in the interior"],
+ locFull:"Dewas in Madhya Pradesh, Dwarka in Delhi, Gota in Ahmedabad, Mehsana, Palanpur and Vastral in Gujarat, Jabalpur in Madhya Pradesh, and more."},
+{slug:"mokobara",name:"Mokobara",sector:"Lifestyle and travel",loc:"Gurugram, Amritsar and Delhi",imgs:6,
+ desc:"Luggage and travel accessories stores in Gurugram, Amritsar, Basant Lok in Delhi and Lajpat Nagar. A clean, modern interior in the same spirit as the products, with bespoke display units built to present the travel range clearly.",
+ scope:["Concept design","Space planning","Premium finishes","Civil work, carpentry, electrical and lighting","Bespoke furniture and display units","Brand integration"]},
+{slug:"dessange-paris-2",name:"Dessange Paris",sector:"Beauty and wellness",loc:"Chennai",imgs:6,
+ desc:"A premium salon and beauty outlet in Chennai for the French Dessange brand. Marble accents, soft lighting and bespoke salon stations, reception and waiting areas were executed to sit comfortably beside the brands global identity.",
+ scope:["Design concept","Layout for client flow and salon operations","Marble accents and soft lighting","Civil work to custom fixtures","Bespoke salon stations and counters","Brand integration"]},
+{slug:"mangala-gowri",name:"Mangala Gowri",sector:"Fashion and apparel",loc:"Nellore, Andhra Pradesh",imgs:6,
+ desc:"A large fashion store in Nellore that pairs a traditional facade presence with a contemporary retail floor. Display efficiency and a smooth shopping route were planned across levels, with custom fixtures throughout.",
+ scope:["Design concept","Space planning across levels","Premium finishes and textures","Civil work, electrical and plumbing","Custom display units","Brand integration"]},
+{slug:"naidu-hall",name:"Naidu Hall",sector:"Fashion and apparel",loc:"Chennai and across Tamil Nadu",imgs:6,
+ desc:"Family fashion stores executed across Chennai and the region, including Pondicherry, Trichy, Salem, Thanjavur and Nellore. The interiors keep the brands sense of trust and familiarity while giving todays shoppers a contemporary floor.",
+ scope:["Store design","Layout for movement and visibility","Elegant, durable finishes","Civil work, carpentry and lighting","Custom furniture and display units","Branding"],
+ locFull:"Providence Mall in Pondicherry, and Chennai locations including Mogappair, Pondy Bazaar, T Nagar, Valasaravakkam, Anna Nagar, Tambaram, Velachery and Adyar, with Trichy, Salem, Thanjavur and Nellore among others."},
+{slug:"wrogn",name:"Wrogn",sector:"Fashion and apparel",loc:"Eight cities, including Connaught Place, Delhi",imgs:6,
+ desc:"Bold, urban interiors for the Wrogn fashion label, executed in Vijayawada, Bilaspur, Nagpur, Vadodara, Siliguri, Kakinada, Hyderabad and Connaught Place in Delhi. Custom fixtures carry the collections, and the finish is built to take daily retail wear.",
+ scope:["Store design","Layout and customer flow","Durable premium materials","Construction, lighting and custom carpentry","Custom fixtures and display units","Brand integration"],
+ locFull:"PVP Mall Vijayawada, Magneto Mall Bilaspur, Dharampet Nagpur, Inorbit Mall Vadodara, City Center Siliguri, SRMT Mall Kakinada, Sarath City Mall Hyderabad and Connaught Place Delhi."},
+{slug:"duroflex-2",name:"Duroflex",sector:"Home and sleep",loc:"Delhi, Gurugram, Noida and eight more",imgs:6,
+ desc:"Mattress and sleep stores executed across India, from Kirti Nagar and Lajpat Nagar in Delhi to Gurugram, Noida, Indore, Cuttack, Siliguri, Kolkata, Jaipur and Vizag. A clean contemporary interior with bespoke displays for the sleep range.",
+ scope:["Store design","Layout and customer flow","Premium materials and finishes","Civil work to lighting and branding","Bespoke furniture and display units","Brand integration"],
+ locFull:"Kirti Nagar and Lajpat Nagar and Nirman Vihar in Delhi, AIPL Joy Street Gurugram, Gaur City Mall Noida, Indore, Cuttack, Siliguri, Kolkata, Jaipur and Vizag."},
+{slug:"aadaran",name:"Aadaran",sector:"Fashion and apparel",loc:"",imgs:6,
+ desc:"A premium fashion outlet where elegance and practicality sit together. A customer led layout, considered finishes and bespoke fixtures present the range, with the brand identity carried consistently through the store.",
+ scope:["Store design","Layout and display arrangement","Premium finishes","Civil work to custom furniture and branding","Bespoke fixtures","Brand integration"]},
+{slug:"aromas-of-biryani-2",name:"Aromas of Biryani",sector:"Food and beverage",loc:"",imgs:6,
+ desc:"A specialty restaurant for biryani, North Indian and Mughlai cuisine. The dining room pairs cultural detail with a contemporary layout, planned seating and durable finishes suited to a busy service.",
+ scope:["Restaurant design","Layout and seating plan","Premium, durable materials","Construction to custom furniture and branding","Cultural and culinary decor details","Brand integration"]},
+{slug:"fila",name:"FILA",sector:"Fashion and apparel",loc:"Ambience Mall, New Delhi",imgs:6,
+ desc:"A sportswear store at Ambience Mall, New Delhi, arranged in athletic and active style pods with a Game On area at the entrance. A clean palette rooted in Italian minimalism, with linear fixtures in brand colours behind the performance range.",
+ scope:["Concept design","Space planning and product zones","Industrial metal, wood and modern lighting","Civil work, carpentry, electrical and plumbing","Custom display units and shelving","Brand integration"]},
+{slug:"chumbak",name:"Chumbak",sector:"Lifestyle and travel",loc:"Delhi",imgs:6,
+ desc:"A lifestyle store in Delhi for Chumbaks colourful home decor, accessories and gifts. Bright laminates, textured wood and graphic wall treatments reflect the brands playful character, with modular shelving for a wide and changing range.",
+ scope:["Concept design","Layout for product discovery","Bright laminates and graphic treatments","Civil work, carpentry, electrical and plumbing","Modular shelves and interactive counters","Brand graphics and colour"]},
+{slug:"wildcraft-2",name:"Wildcraft",sector:"Lifestyle and travel",loc:"Sarjapur, Bengaluru",imgs:6,
+ desc:"An outdoor and travel store in Sarjapur, Bengaluru, planned as a head to toe travel outfitter. Exposed wood, metal and industrial finishes give a rugged but ordered floor, zoned for gear, apparel, footwear and accessories.",
+ scope:["Concept design","Zoned layout","Wood, metal and industrial finishes","Civil work, carpentry, electrical and plumbing","Modular shelving and sturdy displays","Brand integration"]},
+{slug:"raaya",name:"Raaya",sector:"Fashion and apparel",loc:"Indore",imgs:6,
+ desc:"A mens occasion wear store in Indore, where tradition is presented with contemporary restraint. Rich wood, plush upholstery and considered lighting frame sherwanis, kurtas and accessories across distinct sections.",
+ scope:["Concept design","Space planning by section","Wood finishes and plush upholstery","Civil work, carpentry, electrical and plumbing","Custom displays and seating","Brand integration"]},
+{slug:"kazo-2",name:"Kazo",sector:"Fashion and apparel",loc:"Bengaluru",imgs:3,
+ desc:"A womens high street fashion store in Bengaluru. Textured laminates, modern lighting and industrial finishes give the floor its edge, with modular shelving and interactive counters for the latest collections.",
+ scope:["Concept design","Space planning","Textured laminates and modern lighting","Civil work, carpentry, electrical and plumbing","Modular shelves and interactive counters","Brand integration"]},
+{slug:"one-friday-2",name:"One Friday",sector:"Kids and family",loc:"Ardee Mall, Gurugram",imgs:6,
+ desc:"A childrens wear store at Ardee Mall, Gurugram. A bright, playful interior with colourful laminates, soft touch surfaces and playful corners, planned so children and parents can move through the store with ease.",
+ scope:["Concept design","Child friendly layout","Colourful laminates and soft surfaces","Civil work, carpentry, electrical and plumbing","Modular displays and interactive shelving","Brand colour and typography"]},
+{slug:"mamaearth",name:"Mamaearth",sector:"Beauty and wellness",loc:"PMC Mall, Karnataka",imgs:6,
+ desc:"A personal care store at PMC Mall in Karnataka, designed around the brands natural positioning. Reclaimed wood, natural stone and energy conscious lighting keep the interior clean and calm, with shelving that lets the range speak plainly.",
+ scope:["Concept design","Space planning","Natural materials and lighting","Civil work, carpentry, electrical and plumbing","Custom display units and shelving","Brand integration"]},
+{slug:"house-of-toys",name:"House of Toys",sector:"Kids and family",loc:"Bengaluru",imgs:6,
+ desc:"A toy store in Bengaluru with a bold, creative interior and a comfortable pathway that slows the journey through the store. Interactive play zones and themed sections are planned for children and families together.",
+ scope:["Concept design","Layout, play zones and themed sections","Colourful laminates and soft flooring","Civil work, carpentry, electrical and plumbing","Interactive play stations and themed furniture","Brand integration"]},
+{slug:"cold-stone",name:"Cold Stone",sector:"Food and beverage",loc:"Chennai",imgs:6,
+ desc:"An ice cream parlour interior in Chennai, vibrant in colour and planned for a smooth customer flow. Polished stone counters and stainless steel fixtures keep the service area practical and durable.",
+ scope:["Concept design","Space planning and product zones","Stone counters and steel fixtures","Civil work, carpentry, electrical and plumbing","Custom displays, seating and counters","Brand integration"]},
+{slug:"jenjum-2",name:"Jenjum",sector:"Fashion and apparel",loc:"Khan Market, Delhi",imgs:4,
+ desc:"The first showroom of menswear designer Jenjum, from Arunachal Pradesh, opened in Khan Market, Delhi in collaboration with Calyx Interio. Polished wood, elegant lighting and textured surfaces frame a curated, largely monochrome collection.",
+ scope:["Concept design","Space planning","Wood finishes and textured surfaces","Civil work, carpentry, electrical and plumbing","Modular shelving and counters","Brand integration"]},
+{slug:"bsc-projects-pvt-ltd-noida",name:"BSC Projects Pvt. Ltd.",sector:"Office",loc:"Noida",imgs:6,
+ desc:"A commercial office interior in Noida, planned for efficient use of space, clear workflow and collaboration between departments. Ergonomic furniture and durable finishes support a professional working day.",
+ scope:["Concept design","Space planning","Durable materials and finishes","Civil work, carpentry, electrical and plumbing","Ergonomic furniture and fixtures","Brand integration"]}
+];
+
+var SERVICES = [
+{name:"Civil work",desc:"The structure beneath the finish. Walls, flooring bases, false ceilings and the civil changes a bare unit needs before it can become a store, executed by our own engineers, supervisors and skilled trades.",
+ includes:["Walls and partitions","Floor preparation","False ceiling structure","Gypsum and POP work"]},
+{name:"Electrical",desc:"Complete electrical work for retail, planned for safety first and finished with quality products. Power, lighting circuits and the small details that decide whether a store opens on time.",
+ includes:["Power and distribution","Lighting circuits","Switchgear and fittings","Testing before handover"]},
+{name:"Flooring",desc:"Flooring chosen to suit the character of the brand, whether the store calls for a luxurious, modern, rustic or comfortable feel, and laid to take years of footfall.",
+ includes:["Stone and tile","Wood and laminate","Vinyl and carpet","Skirting and thresholds"]},
+{name:"Facade",desc:"The face the street sees. We construct steel, ceramic and glass facades, so the front of the store carries the same standard as the interior behind it.",
+ includes:["Steel facades","Ceramic facades","Glass facades","Shopfront framing"]},
+{name:"Glass fitting",desc:"Glass doors, picture windows and glazed facades, fitted with care. Transparency and a refined finish that lifts the architecture of the outlet.",
+ includes:["Glass doors","Picture windows","Glazed facades","Glass partitions and fittings"]},
+{name:"False ceiling and partition",desc:"Ceilings and partitions in wood, PVC, gypsum and plaster of Paris, shaped to the design and finished cleanly, including the services hidden above them.",
+ includes:["Gypsum ceilings","POP work","PVC ceilings","Partitions"]},
+{name:"MEP and HVAC",desc:"Mechanical, electrical and plumbing systems, together with heating, ventilation and air conditioning, coordinated with the interior so nothing fights the design.",
+ includes:["Plumbing","Electrical systems","Ventilation","Air conditioning"]},
+{name:"Painting",desc:"All painting work the outlet requires, from preparation to final coat, in colours that sit properly under retail lighting.",
+ includes:["Surface preparation","Wall finishes","Texture and feature walls","Touch up before opening"]},
+{name:"Customized furniture",desc:"Custom furnishings made for the store, not adapted to it. Counters, display units and pieces customers touch, with attention to every furniture detail.",
+ includes:["Counters","Display units","Trial and consultation furniture","Storage"]},
+{name:"Carpentry and joinery",desc:"Custom woodworking by skilled carpenters, from stair construction and door and window installation to flooring, furniture construction and fine joinery.",
+ includes:["Custom woodworking","Doors and windows","Stair construction","Joinery and panelling"]},
+{name:"Sign board and vinyl printing",desc:"Sign boards and vinyl printing that finish the outlet and carry the brand to the corridor and the street.",
+ includes:["Sign boards","Vinyl graphics","Window graphics","Wayfinding"]},
+{name:"Event management",desc:"Corporate event projects handled by an experienced organising team, with the same care for execution that goes into our stores.",
+ includes:["Corporate events","Store opening support","Venue setup","On day coordination"]}
+];
+
+var PROCESS = [
+{title:"Drawing and planning",text:"We study the brief and the site carefully, measure what is actually there, and agree the design, materials and programme before work begins. Design and planning, furniture and decor, and exterior design are settled at this stage."},
+{title:"Team and materials",text:"The project team is assembled for the job, engineers and supervisors with skilled civil, carpentry, gypsum, electrical, flooring, painting and fabrication trades. Materials are ordered against the programme, not against hope."},
+{title:"Build",text:"Execution on site, trade by trade, in the sequence the opening date demands. This is where the planning pays off, and where one accountable team answers for every detail."},
+{title:"Check and handover",text:"The finished project is checked, snagged and checked again, then handed over as agreed. You receive a store that is ready to stock and open."}
+];
+
+var TESTIMONIALS = [
+{quote:"From the first day of work until the day of handover, the Calyx Interio team is focused. Very knowledgeable and diligent group.",who:"Aromas of Biryani"},
+{quote:"We are very happy that we chose to work with Calyx Interio to construct our store, since we got the outlet just how we wanted it.",who:"Tribe by Croma"},
+{quote:"My anxiety about the interior of the outlet is released when I work with Calyx Interio. They work diligently and attend to every little detail.",who:"Dessange"}
+];
+
+var CONTACT = {tel:"+91 9910 772 049",telHref:"tel:+919910772049",email:"projects@calyxinterio.in",
+ addr:"A-5, Ground Floor, The Surya Hotel, New Friends Colony, New Delhi 110025",
+ hours:"Monday to Saturday, 10am to 6pm IST"};
+
+
+
+var SECTOR_SHORT = {"Jewellery":"Jewellery","Fashion and apparel":"Fashion",
+ "Beauty and wellness":"Beauty","Food and beverage":"Food and drink",
+ "Electronics":"Electronics","Home and sleep":"Home and sleep",
+ "Kids and family":"Kids","Lifestyle and travel":"Lifestyle","Office":"Office"};
+var app = document.getElementById("app");
+var foot = document.getElementById("foot");
+var timers = [];
+function later(fn, ms){ var id = setInterval(fn, ms); timers.push(id); return id; }
+function clearTimers(){ timers.forEach(clearInterval); timers = []; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function img(slug,i){ return "assets/projects/" + slug + "-" + i + ".jpg"; }
+function bySlug(slug){ for (var i=0;i<PROJECTS.length;i++) if (PROJECTS[i].slug===slug) return PROJECTS[i]; return null; }
+function pad(n){ return (n<10?"0":"") + n; }
+function sectorCount(s){ return PROJECTS.filter(function(p){ return p.sector===s; }).length; }
+var ARROW = '<svg class="arrow" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
+  + '<path d="M8 50 H86 M56 18 L88 50 L56 82" stroke="currentColor" stroke-width="11"/></svg>';
+
+function words(text, cls){
+  return '<span class="' + (cls||"statement") + ' word-reveal">'
+    + text.split(" ").map(function(w){ return '<span class="w">' + esc(w) + '</span>'; }).join(" ")
+    + '</span>';
+}
+function giantLink(href, label, slug){
+  return '<a class="giant-link" href="' + href + '"><span>' + label + '</span>'
+    + '<span class="thumb"><img src="' + img(slug,1) + '" alt="" loading="lazy"></span>'
+    + ARROW + '</a>';
+}
+function footerHTML(giant){
+  return '<footer>'
+    + '<div class="foot-cols">'
+    +   '<div><div class="lab">Talk to us</div>'
+    +     '<a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>'
+    +     '<a href="' + CONTACT.telHref + '">' + CONTACT.tel + '</a></div>'
+    +   '<div><div class="lab">Site</div>'
+    +     '<a href="#/about">About</a><a href="#/services">Services</a>'
+    +     '<a href="#/work">Work</a><a href="#/contact">Contact</a></div>'
+    +   '<div><div class="lab">Studio</div><span>' + CONTACT.addr + '</span></div>'
+    +   '<div><div class="lab">Hours</div><span>' + CONTACT.hours + '</span>'
+    +     '<span style="display:block;margin-top:8px">Established 2014</span></div>'
+    + '</div>'
+    + giant
+    + '<div class="foot-base"><span>Calyx Interio, New Delhi</span>'
+    + '<span>Turnkey interior execution since 2014</span>'
+    + '<a href="#/" data-top>Back to top</a></div>'
+    + '</footer>';
+}
+function quoteBlock(){
+  var slides = TESTIMONIALS.map(function(t){
+    return '<figure class="quote-slide"><blockquote>&ldquo;' + esc(t.quote) + '&rdquo;</blockquote>'
+      + '<figcaption>' + esc(t.who) + '</figcaption></figure>';
+  }).join("");
+  var nums = TESTIMONIALS.map(function(t,i){
+    return '<button type="button" data-q="' + i + '" aria-label="Show quote ' + (i+1)
+      + ' from ' + esc(t.who) + '">' + pad(i+1) + '</button>';
+  }).join("");
+  return '<section class="quotes" aria-label="What clients say">'
+    + '<div class="quotes-view"><div class="quotes-track" id="qTrack">' + slides + '</div></div>'
+    + '<div class="quote-nums" id="qNums">' + nums + '</div></section>';
+}
+function initQuotes(){
+  var track = document.getElementById("qTrack");
+  if (!track) return;
+  var nums = Array.prototype.slice.call(document.querySelectorAll("#qNums button"));
+  var i = 0;
+  function show(n){
+    i = (n + TESTIMONIALS.length) % TESTIMONIALS.length;
+    track.style.transform = "translateX(" + (-i*100) + "%)";
+    nums.forEach(function(b,j){ b.classList.toggle("on", j===i); });
+  }
+  nums.forEach(function(b){ b.addEventListener("click", function(){ show(+b.dataset.q); }); });
+  show(0);
+  if (!reduced) later(function(){ show(i+1); }, 5200);
+}
+function stripHTML(slugs, rev){
+  var figs = slugs.map(function(s){
+    return '<figure><img src="' + img(s,1) + '" alt="" loading="lazy"></figure>';
+  }).join("");
+  return '<div class="strip' + (rev?" rev":"") + '" aria-hidden="true"><div class="strip-track">'
+    + figs + figs + '</div></div>';
+}
+
+/* ================= HOME ================= */
+function viewHome(){
+  var heroSlugs = ["palmonas","tribe-by-croma","dessange-paris-2"];
+  var slides = heroSlugs.map(function(s,i){
+    var p = bySlug(s);
+    return '<a class="slide' + (i===0?" active":"") + '" href="#/project/' + s + '" data-slide="' + i
+      + '" aria-label="See the ' + esc(p.name) + ' project"><img src="' + img(s,1)
+      + '" alt="' + esc(p.name) + ' store interior, executed by Calyx Interio"'
+      + (i===0?"":' loading="lazy"') + '></a>';
+  }).join("");
+  var dots = heroSlugs.map(function(s,i){
+    return '<button type="button" data-dot="' + i + '" aria-label="Show ' + esc(bySlug(s).name)
+      + ' photograph">' + pad(i+1) + '</button>';
+  }).join("");
+
+  var sectorRows = SECTORS.map(function(s,i){
+    return '<a class="sector-row" href="#/work?sector=' + encodeURIComponent(s) + '">'
+      + '<span class="num">' + pad(i+1) + '</span>'
+      + '<span class="word" style="--chars:' + (SECTOR_SHORT[s]||s).length + '">' + esc(SECTOR_SHORT[s]||s)
+      +   '<span class="fill-t" aria-hidden="true">' + esc(SECTOR_SHORT[s]||s) + '</span></span>'
+      + '<span class="count">' + sectorCount(s) + (sectorCount(s)===1?" project":" projects") + '</span></a>';
+  }).join("");
+
+  var half = Math.ceil(PROJECTS.length/2);
+  function clientCol(list){
+    return '<div class="clients-col">' + list.map(function(p){
+      return '<a class="client-row" href="#/project/' + p.slug + '" data-preview="' + img(p.slug,1) + '">'
+        + '<span>' + esc(p.name) + '</span><span class="see">See project</span></a>';
+    }).join("") + '</div>';
+  }
+  var latest = PROJECTS.slice(0,2).map(function(p){
+    return '<a class="latest-card" href="#/project/' + p.slug + '" data-cursor="View">'
+      + '<span class="ph clip" style="display:block"><span class="tag-on-img">Latest project</span>'
+      + '<img src="' + img(p.slug,1) + '" alt="' + esc(p.name) + ' interior" loading="lazy" data-parallax="0.08"></span>'
+      + '<span class="caption" style="display:block"><b>' + esc(p.name) + '</b> '
+      + '<span class="serif">' + esc(p.sector) + (p.loc ? ", " + esc(p.loc) + "." : ".") + '</span></span></a>';
+  }).join("");
+
+  app.innerHTML =
+    '<section class="hero">'
+    + '<div class="hero-stage" id="heroStage">' + slides + '</div>'
+    + '<h1 class="huge"><span class="line-mask"><span>This is</span></span>'
+    + '<span class="line-mask"><span>Calyx</span></span></h1>'
+    + '<div class="hero-sub"><p class="serif">Turnkey interior execution for retail brands, '
+    + 'from the first drawing to the day the shutter goes up.</p>'
+    + '<div class="hero-dots" id="heroDots">' + dots + '</div>'
+    + '<span class="scroll-cue">Scroll<i aria-hidden="true"></i></span></div>'
+    + '</section>'
+
+    + '<section class="intro"><span class="pill">Introduction</span>'
+    + '<p>' + words("Calyx Interio is a Delhi based turnkey execution team, established in 2014. "
+      + "We build stores, restaurants and offices for retail brands across India, "
+      + "from a 300 sq ft outlet to a 30,000 sq ft floor, with one accountable team "
+      + "from drawing to handover.") + '</p>'
+    + '<div class="intro-meta"><span><b>Since</b> 2014</span><span><b>Based</b> New Delhi</span>'
+    + '<span><b>Outlets</b> 300 to 30,000 sq ft</span><span><b>Projects listed</b> 29</span></div>'
+    + '</section>'
+
+    + '<section class="split">'
+    + '<a class="ph clip" href="#/project/limelight" data-cursor="View" aria-label="See the Limelight Diamonds project">'
+    + '<img src="' + img("limelight",1) + '" alt="Limelight Diamonds store interior" loading="lazy" data-parallax="0.1"></a>'
+    + '<div class="split-side"><p>Every trade under one roof. Civil, electrical, flooring, '
+    + 'facade, glass, ceiling, MEP, painting, furniture, carpentry and signage, '
+    + 'sequenced around your opening date.</p>'
+    + '<a class="circle-badge" href="#/work">See<br>the work</a>'
+    + '<div><a class="u-link" href="#/work">Our work</a></div></div>'
+    + '</section>'
+
+    + '<section class="blue-sec"><span class="pill">Core services and sectors</span>'
+    + '<p class="serif-intro">We execute across the sectors where brands meet their customers. '
+    + 'One end to end service, from site measurement to the finished, stocked, ready to open outlet.</p>'
+    + '<a class="u-link" href="#/services">Our services</a>'
+    + '<nav class="sector-list" aria-label="Sectors">' + sectorRows + '</nav></section>'
+
+    + '<section class="clients"><span class="pill">Selected clients</span>'
+    + '<div class="clients-grid">' + clientCol(PROJECTS.slice(0,half))
+    + clientCol(PROJECTS.slice(half)) + '</div></section>'
+
+    + '<section class="latest"><span class="pill">Latest projects</span>'
+    + '<div class="latest-grid">' + latest + '</div></section>';
+
+  foot.innerHTML = footerHTML(giantLink("#/work", "See work", "mokobara"));
+  initHero(heroSlugs.length);
+}
+function initHero(count){
+  var slides = Array.prototype.slice.call(document.querySelectorAll("#heroStage .slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll("#heroDots button"));
+  if (!slides.length) return;
+  var i = 0;
+  function show(n){
+    var prev = slides[i];
+    i = (n + count) % count;
+    slides.forEach(function(s,j){
+      s.classList.toggle("active", j===i);
+      if (j===i) s.removeAttribute("inert"); else s.setAttribute("inert","");
+      s.classList.toggle("leaving", s===prev && j!==i);
+      if (j===i) s.style.clipPath = "inset(0 0 0 0)";
+    });
+    if (prev && prev!==slides[i] && !reduced){
+      prev.style.clipPath = "inset(0 0 100% 0)";
+      setTimeout(function(){ prev.classList.remove("leaving"); prev.style.clipPath = ""; }, 1250);
+    }
+    dots.forEach(function(d,j){ d.classList.toggle("on", j===i); });
+  }
+  dots.forEach(function(d){ d.addEventListener("click", function(){ show(+d.dataset.dot); }); });
+  show(0);
+  if (!reduced) later(function(){ show(i+1); }, 4600);
+}
+
+/* ================= SERVICES ================= */
+function viewServices(){
+  var svcList = SERVICES.map(function(s,i){
+    return '<button type="button" class="item svc-head" data-svc="' + i + '" aria-expanded="false">'
+      + esc(s.name) + '<span class="plus-sm" aria-hidden="true">+</span></button>'
+      + '<div class="svc-panel" data-panel="' + i + '"><div class="svc-panel-inner">'
+      + '<p>' + esc(s.desc) + '</p><ul>'
+      + s.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'
+      + '<a class="u-link" href="#/contact?service=' + encodeURIComponent(s.name) + '">Enquire about '
+      + esc(s.name.toLowerCase()) + '</a></div></div>';
+  }).join("");
+  var sectorList = SECTORS.map(function(s){
+    return '<a class="item" href="#/work?sector=' + encodeURIComponent(s) + '">'
+      + esc(SECTOR_SHORT[s]||s) + '</a>';
+  }).join("");
+
+  app.innerHTML =
+    '<section class="page-hero blue">'
+    + '<h1 class="huge"><span class="line-mask"><span>We build</span></span>'
+    + '<span class="line-mask"><span>stores</span></span></h1></section>'
+    + stripHTML(["palmonas","fila","sleepycat","raaya","virgio","aukera","chumbak","wrogn"], false)
+
+    + '<section class="specialism"><span class="pill">Our specialism</span>'
+    + '<p>' + words("A store is built twice. Once on the drawing, where every millimetre is "
+      + "argued over, and once on site, where the argument has to hold. Calyx does the second "
+      + "build with the first one open on the table, trade by trade, until the outlet is ready "
+      + "to stock and open.") + '</p></section>'
+
+    + '<section class="three-col">'
+    + '<div class="col"><span><span class="pill fill">1. What we do</span></span>'
+    + '<p class="serif">We turn a leased shell and a brand drawing into a finished outlet. '
+    + 'Stores, restaurants, salons and offices, executed end to end.</p>'
+    + '<p class="col-big">Civil to signage, one team answers for the whole floor.</p></div>'
+    + '<div class="col"><span><span class="pill fill">2. How we do it</span></span>'
+    + '<p class="serif">Twelve trades, sequenced around the opening date. '
+    + 'Open any one of them to see what it covers.</p>'
+    + '<div class="big-list" id="svcList">' + svcList + '</div></div>'
+    + '<div class="col"><span><span class="pill fill">3. Sectors we thrive in</span></span>'
+    + '<p class="serif">The sectors our finished projects sit in. '
+    + 'Choose one to see the work itself.</p>'
+    + '<div class="big-list">' + sectorList + '</div></div>'
+    + '</section>'
+
+    + '<section class="why"><h2 class="huge">Why<br>Calyx?</h2>'
+    + '<p class="serif">The Calyx approach. The working rules behind every outlet we hand over, '
+    + 'and the reason brands come back with the next city.</p>'
+    + '<p>' + words("Start with the drawing. Build it as drawn. Finish it like it opens "
+      + "tomorrow. Hand over on the date promised.", "mantra word-reveal") + '</p></section>'
+
+    + quoteBlock()
+    + stripHTML(["duroflex-2","mamaearth","house-of-toys","cold-stone","jenjum-2","one-friday-2","kazo-2","wildcraft-2"], true);
+
+  foot.innerHTML = footerHTML(giantLink("#/contact", "Start a project", "tribe-by-croma"));
+  initQuotes();
+  document.querySelectorAll(".svc-head").forEach(function(head){
+    head.addEventListener("click", function(){
+      var panel = document.querySelector('[data-panel="' + head.dataset.svc + '"]');
+      var open = head.classList.contains("open");
+      document.querySelectorAll(".svc-head.open").forEach(function(h){
+        h.classList.remove("open"); h.setAttribute("aria-expanded","false");
+        document.querySelector('[data-panel="' + h.dataset.svc + '"]').style.maxHeight = "0px";
+      });
+      if (!open){
+        head.classList.add("open"); head.setAttribute("aria-expanded","true");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+/* ================= WORK ================= */
+var workState = { sector:"All", query:"", mode:"featured" };
+function viewWork(params){
+  if (params && params.sector && SECTORS.indexOf(params.sector) > -1) workState.sector = params.sector;
+  var filters = ["All"].concat(SECTORS).map(function(s){
+    return '<button type="button" class="filter-btn' + (workState.sector===s?" on":"")
+      + '" data-sector="' + esc(s) + '">' + esc(s==="All" ? "All work" : (SECTOR_SHORT[s]||s)) + '</button>';
+  }).join("");
+  app.innerHTML =
+    '<section class="page-hero">'
+    + '<h1 class="huge"><span class="line-mask"><span>The work</span></span></h1>'
+    + '<p class="serif">Finished outlets for the brands below, executed by Calyx Interio '
+    + 'since 2014. Open any project to see the photographs and the scope.</p></section>'
+    + '<div class="filters" role="group" aria-label="Filter by sector">' + filters
+    + '<label class="search"><span class="pill">Search</span>'
+    + '<input id="workSearch" type="search" placeholder="Brand, city, sector" value="'
+    + esc(workState.query) + '" aria-label="Search projects"></label></div>'
+    + '<p class="work-count" id="workCount" aria-live="polite"></p>'
+    + '<div id="workBody"></div>'
+    + '<div class="view-toggle"><div class="shell" role="group" aria-label="Work view">'
+    + '<button type="button" data-mode="featured">Featured</button>'
+    + '<button type="button" data-mode="index">Index</button></div></div>';
+  foot.innerHTML = footerHTML(giantLink("#/contact", "Start a project", "palmonas"));
+
+  function render(){
+    var q = workState.query.trim().toLowerCase();
+    var list = PROJECTS.filter(function(p){
+      if (workState.sector !== "All" && p.sector !== workState.sector) return false;
+      if (!q) return true;
+      return (p.name + " " + p.sector + " " + (p.loc||"")).toLowerCase().indexOf(q) > -1;
+    });
+    document.getElementById("workCount").textContent =
+      list.length + (list.length===1 ? " project" : " projects")
+      + (workState.sector!=="All" ? " in " + workState.sector : "")
+      + (q ? ' matching "' + workState.query.trim() + '"' : "");
+    document.querySelectorAll(".filter-btn").forEach(function(b){
+      b.classList.toggle("on", b.dataset.sector === workState.sector);
+    });
+    document.querySelectorAll(".view-toggle button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.mode === workState.mode);
+    });
+    var body = document.getElementById("workBody");
+    if (!list.length){
+      body.innerHTML = '<div class="empty"><p class="huge">No match</p>'
+        + '<p>Nothing in the list fits that search yet. Clear it and the full '
+        + '29 projects come back.</p>'
+        + '<button type="button" class="btn" id="clearWork">Clear search and filters</button></div>';
+      document.getElementById("clearWork").addEventListener("click", function(){
+        workState.sector = "All"; workState.query = "";
+        document.getElementById("workSearch").value = ""; render();
+      });
+      return;
+    }
+    if (workState.mode === "index"){
+      body.innerHTML = '<div class="index-list">' + list.map(function(p){
+        return '<a class="index-row" href="#/project/' + p.slug + '" data-preview="' + img(p.slug,1) + '">'
+          + '<span class="nm">' + esc(p.name) + '</span>'
+          + '<span class="mt">' + esc(p.sector) + '</span>'
+          + '<span class="mt loc">' + esc(p.loc||"India") + '</span></a>';
+      }).join("") + '</div>';
+    } else {
+      body.innerHTML = '<div class="work-grid">' + list.map(function(p){
+        return '<a class="work-card" href="#/project/' + p.slug + '" data-cursor="View">'
+          + '<span class="ph clip" style="display:block">'
+          + '<span class="tag-on-img" style="background:var(--ink);color:#fff">'
+          + esc(SECTOR_SHORT[p.sector]||p.sector) + '</span>'
+          + '<img src="' + img(p.slug,1) + '" alt="' + esc(p.name)
+          + ' interior, executed by Calyx Interio" loading="lazy" data-parallax="0.07"></span>'
+          + '<span class="caption" style="display:block"><b>' + esc(p.name) + '</b> '
+          + '<span class="serif">' + esc(p.sector) + (p.loc ? ", " + esc(p.loc) + "." : ".")
+          + '</span></span></a>';
+      }).join("") + '</div>';
+    }
+    initReveals();
+  }
+  document.querySelectorAll(".filter-btn").forEach(function(b){
+    b.addEventListener("click", function(){ workState.sector = b.dataset.sector; render(); });
+  });
+  document.querySelectorAll(".view-toggle button").forEach(function(b){
+    b.addEventListener("click", function(){ workState.mode = b.dataset.mode; render(); });
+  });
+  document.getElementById("workSearch").addEventListener("input", function(e){
+    workState.query = e.target.value; render();
+  });
+  render();
+}
+
+/* ================= PROJECT ================= */
+var lbState = { slug:null, i:1, count:1, name:"" };
+function openLightbox(slug, i){
+  var p = bySlug(slug); if (!p) return;
+  lbState = { slug:slug, i:i, count:p.imgs, name:p.name };
+  updateLightbox();
+  var lb = document.getElementById("lightbox");
+  lb.classList.add("open"); lb.removeAttribute("inert"); lb.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("lbClose").focus();
+}
+function updateLightbox(){
+  var im = document.getElementById("lbImg");
+  im.src = img(lbState.slug, lbState.i);
+  im.alt = lbState.name + " interior, photograph " + lbState.i + " of " + lbState.count;
+  document.getElementById("lbTitle").textContent = lbState.name;
+  document.getElementById("lbCount").textContent = pad(lbState.i) + " / " + pad(lbState.count);
+}
+function closeLightbox(){
+  var lb = document.getElementById("lightbox");
+  lb.classList.remove("open"); lb.setAttribute("inert",""); lb.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+}
+function stepLightbox(d){
+  lbState.i = ((lbState.i - 1 + d + lbState.count) % lbState.count) + 1;
+  updateLightbox();
+}
+function viewProject(slug){
+  var p = bySlug(slug);
+  if (!p){ location.hash = "#/work"; return; }
+  var idx = PROJECTS.indexOf(p);
+  var next = PROJECTS[(idx+1) % PROJECTS.length];
+  var prev = PROJECTS[(idx-1+PROJECTS.length) % PROJECTS.length];
+  var firstSentence = p.desc.split(". ")[0] + ".";
+  var gallery = "";
+  for (var i=2;i<=p.imgs;i++){
+    gallery += '<figure data-lb="' + i + '" tabindex="0" role="button" aria-label="Open photograph '
+      + i + ' of ' + esc(p.name) + '"><span class="ph clip" style="display:block">'
+      + '<img src="' + img(p.slug,i) + '" alt="' + esc(p.name) + ' interior, photograph ' + i
+      + '" loading="lazy" data-parallax="0.08"></span>'
+      + '<figcaption>' + esc(p.name) + ', ' + pad(i) + ' / ' + pad(p.imgs) + '</figcaption></figure>';
+  }
+  if (p.imgs < 2) gallery = '<p class="serif" style="font-size:20px">One photograph of this '
+    + 'project is published on the Calyx portfolio, and it is the one above.</p>';
+
+  app.innerHTML =
+    '<section class="proj-hero">'
+    + '<h1 class="huge' + (p.name.length>16?" long":"") + '"><span class="line-mask"><span>'
+    + esc(p.name) + '</span></span></h1>'
+    + '<p class="serif">' + esc(p.sector) + (p.loc ? " in " + esc(p.loc) : "")
+    + ', executed turnkey by Calyx Interio.</p>'
+    + '<div class="proj-hero-img"><span class="ph clip" style="display:block" data-lb="1" '
+    + 'tabindex="0" role="button" aria-label="Open photographs of ' + esc(p.name) + '">'
+    + '<img src="' + img(p.slug,1) + '" alt="' + esc(p.name)
+    + ' interior, executed by Calyx Interio" data-parallax="0.1"></span></div></section>'
+
+    + '<section class="proj-meta"><div>'
+    + '<div class="meta-item"><small>Location</small><span>' + esc(p.locFull || p.loc || "India") + '</span></div>'
+    + '<div class="meta-item"><small>Sector</small><span>' + esc(p.sector) + '</span></div>'
+    + '<div class="meta-item"><small>What we did</small><span>Turnkey interior execution, '
+    + 'drawing to handover</span></div>'
+    + '<div class="meta-item"><small>Photographs</small><span>' + p.imgs
+    + (p.imgs===1?" published photograph":" published photographs") + '</span></div>'
+    + '</div><div><p class="statement">' + esc(firstSentence) + '</p>'
+    + '<p class="desc">' + esc(p.desc) + '</p></div></section>'
+
+    + '<section class="proj-body"><div class="acc">'
+    + accItem("The scope", '<ul>' + p.scope.map(function(s){
+        return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>', true)
+    + accItem("The approach", '<p>Measured on site, built to the drawing, trade by trade. '
+      + 'Civil, carpentry, electrical, flooring, painting and fabrication sequenced around '
+      + 'the opening date, with one Calyx team answering for every detail.</p>', false)
+    + accItem("Handover", '<p>Checked, snagged and checked again, then handed over ready '
+      + 'to stock and open. Planning a similar outlet? '
+      + '<a class="u-link" style="font-size:15px" href="#/contact">Start an enquiry</a></p>', false)
+    + '</div><div class="gallery">' + gallery + '</div></section>'
+
+    + '<section class="next-proj"><span class="pill">Next project</span>'
+    + giantLink("#/project/" + next.slug, next.name, next.slug)
+    + '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">'
+    + '<a class="u-link" href="#/project/' + prev.slug + '">Previous, ' + esc(prev.name) + '</a>'
+    + '<a class="u-link" href="#/work">Back to work</a></div></section>';
+
+  foot.innerHTML = footerHTML(giantLink("#/contact", "Start a project", p.slug));
+  document.querySelectorAll("[data-lb]").forEach(function(el){
+    el.addEventListener("click", function(){ openLightbox(p.slug, +el.dataset.lb); });
+    el.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openLightbox(p.slug, +el.dataset.lb); }
+    });
+  });
+  document.querySelectorAll(".acc-head").forEach(function(head){
+    head.addEventListener("click", function(){
+      var item = head.parentElement, panel = item.querySelector(".acc-panel");
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".acc-item.open").forEach(function(it){
+        it.classList.remove("open");
+        it.querySelector(".acc-panel").style.maxHeight = "0px";
+        it.querySelector(".acc-head").setAttribute("aria-expanded","false");
+      });
+      if (!open){
+        item.classList.add("open"); head.setAttribute("aria-expanded","true");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+  var first = document.querySelector(".acc-item.open .acc-panel");
+  if (first) first.style.maxHeight = first.scrollHeight + "px";
+}
+function accItem(title, body, open){
+  return '<div class="acc-item' + (open?" open":"") + '">'
+    + '<button type="button" class="acc-head" aria-expanded="' + (open?"true":"false") + '">'
+    + '<span>' + title + '</span><span class="circ" aria-hidden="true">+</span></button>'
+    + '<div class="acc-panel"><div class="acc-panel-inner">' + body + '</div></div></div>';
+}
+
+/* ================= ABOUT ================= */
+function viewAbout(){
+  var rows = PROCESS.map(function(s,i){
+    return '<div class="process-row"><span class="no">' + pad(i+1) + '</span>'
+      + '<h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>';
+  }).join("");
+  app.innerHTML =
+    '<section class="page-hero blue">'
+    + '<h1 class="huge"><span class="line-mask"><span>Since</span></span>'
+    + '<span class="line-mask"><span>2014</span></span></h1>'
+    + '<p class="serif">Calyx Interio is a Delhi based execution contractor for retail brands. '
+    + 'We build the outlet the drawing promised, and hand it over ready to open.</p></section>'
+    + stripHTML(["tribe-by-croma","limelight","mokobara","dessange-paris-2","sleepycat","palmonas","raaya","fila"], false)
+    + '<div class="facts">'
+    + '<div class="fact"><b>2014</b><span>Established</span></div>'
+    + '<div class="fact"><b>300 to 30,000</b><span>Sq ft outlet range</span></div>'
+    + '<div class="fact"><b>29</b><span>Projects listed here</span></div>'
+    + '<div class="fact"><b>12</b><span>Trades under one team</span></div></div>'
+    + '<section class="specialism"><span class="pill">How we work</span>'
+    + '<p>' + words("Brands do not need another contractor to chase. They need one team that "
+      + "measures the site honestly, prices the work plainly, builds in the sequence the "
+      + "opening date demands, and answers the phone while it happens. That is the whole "
+      + "offer, and it has been since 2014.") + '</p></section>'
+    + '<section class="process">' + rows + '</section>'
+    + '<section class="why"><h2 class="huge">Why<br>Calyx?</h2>'
+    + '<p class="serif">The Calyx approach, in four working rules.</p>'
+    + '<p>' + words("Start with the drawing. Build it as drawn. Finish it like it opens "
+      + "tomorrow. Hand over on the date promised.", "mantra word-reveal") + '</p></section>'
+    + quoteBlock();
+  foot.innerHTML = footerHTML(giantLink("#/work", "See work", "aukera"));
+  initQuotes();
+}
+
+/* ================= CONTACT ================= */
+function viewContact(params){
+  var preService = params && params.service ? params.service : "";
+  var svcOpts = '<option value="">General turnkey enquiry</option>' + SERVICES.map(function(s){
+    return '<option' + (s.name===preService?" selected":"") + '>' + esc(s.name) + '</option>';
+  }).join("");
+  var sectorOpts = '<option value="">Choose a sector</option>' + SECTORS.map(function(s){
+    return '<option>' + esc(s) + '</option>';
+  }).join("");
+  function field(id, label, inner, err){
+    return '<div class="field" data-field="' + id + '"><label for="' + id + '">' + label + '</label>'
+      + inner + '<span class="err">' + err + '</span></div>';
+  }
+  app.innerHTML =
+    '<section class="page-hero blue">'
+    + '<h1 class="huge"><span class="line-mask"><span>Talk to</span></span>'
+    + '<span class="line-mask"><span>us</span></span></h1>'
+    + '<p class="serif">Tell us the city, the size and the opening you are working towards. '
+    + 'The projects desk replies during working hours.</p></section>'
+    + '<section class="contact-grid"><div class="contact-facts">'
+    + '<div class="meta-item"><small>Email</small><span><a href="mailto:' + CONTACT.email + '">'
+    + CONTACT.email + '</a></span></div>'
+    + '<div class="meta-item"><small>Phone</small><span><a href="' + CONTACT.telHref + '">'
+    + CONTACT.tel + '</a></span></div>'
+    + '<div class="meta-item"><small>Studio</small><span>' + CONTACT.addr + '</span></div>'
+    + '<div class="meta-item"><small>Hours</small><span>' + CONTACT.hours + '</span></div>'
+    + '</div>'
+    + '<form id="enquiry" novalidate>'
+    + '<div class="row">'
+    + field("f-name","Your name",'<input id="f-name" autocomplete="name" placeholder="Full name">',
+        "Please add your name.")
+    + field("f-brand","Brand",'<input id="f-brand" autocomplete="organization" placeholder="Brand or company">',
+        "Please add the brand.")
+    + '</div><div class="row">'
+    + field("f-phone","Phone",'<input id="f-phone" type="tel" autocomplete="tel" placeholder="+91 ">',
+        "Please add a phone number we can call back.")
+    + field("f-email","Email",'<input id="f-email" type="email" autocomplete="email" placeholder="you@brand.com">',
+        "Please add a valid email address.")
+    + '</div><div class="row">'
+    + field("f-city","City",'<input id="f-city" placeholder="Outlet city">',
+        "Please add the city.")
+    + field("f-size","Outlet size",'<input id="f-size" placeholder="For example 1,200 sq ft">',
+        "Please add the approximate size.")
+    + '</div><div class="row">'
+    + field("f-sector","Sector",'<select id="f-sector">' + sectorOpts + '</select>',
+        "Please choose a sector.")
+    + field("f-service","Service",'<select id="f-service">' + svcOpts + '</select>',"")
+    + '</div>'
+    + field("f-timeline","Opening timeline",
+        '<input id="f-timeline" placeholder="For example opening in March">',
+        "Please add your timeline.")
+    + field("f-message","About the project",
+        '<textarea id="f-message" placeholder="The site, the drawing status, anything we should know"></textarea>',
+        "Please add a line about the project.")
+    + '<div class="form-actions"><button type="submit" class="btn">Send enquiry</button>'
+    + '<button type="button" class="btn ghost" id="copyEnquiry">Copy enquiry</button></div>'
+    + '<p class="form-note">Send opens your email app with the enquiry ready to go to '
+    + CONTACT.email + '. Nothing is sent until you press send there. '
+    + 'Copy puts the same text on your clipboard instead.</p>'
+    + '<p class="form-status" id="formStatus" aria-live="polite"></p>'
+    + '</form></section>';
+  foot.innerHTML = footerHTML(giantLink("#/work", "See work", "virgio"));
+
+  function collect(){
+    var v = {};
+    ["name","brand","phone","email","city","size","sector","service","timeline","message"]
+      .forEach(function(k){ v[k] = document.getElementById("f-" + k).value.trim(); });
+    return v;
+  }
+  function validate(v){
+    var bad = [];
+    if (!v.name) bad.push("name");
+    if (!v.brand) bad.push("brand");
+    if (v.phone.replace(/[^0-9]/g,"").length < 10) bad.push("phone");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) bad.push("email");
+    if (!v.city) bad.push("city");
+    if (!v.size) bad.push("size");
+    if (!v.sector) bad.push("sector");
+    if (!v.timeline) bad.push("timeline");
+    if (!v.message) bad.push("message");
+    document.querySelectorAll(".field").forEach(function(f){
+      f.classList.toggle("bad", bad.indexOf(f.dataset.field.replace("f-","")) > -1);
+    });
+    return bad;
+  }
+  function bodyText(v){
+    return "Name: " + v.name + "\nBrand: " + v.brand + "\nPhone: " + v.phone
+      + "\nEmail: " + v.email + "\nCity: " + v.city + "\nOutlet size: " + v.size
+      + "\nSector: " + v.sector + "\nService: " + (v.service || "General turnkey enquiry")
+      + "\nOpening timeline: " + v.timeline + "\n\nAbout the project:\n" + v.message;
+  }
+  var status = document.getElementById("formStatus");
+  document.getElementById("enquiry").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = collect(), bad = validate(v);
+    if (bad.length){
+      status.textContent = "A few fields still need attention, marked above.";
+      document.getElementById("f-" + bad[0]).focus();
+      return;
+    }
+    var subject = "Turnkey enquiry, " + v.brand + ", " + v.city;
+    status.textContent = "Opening your email app with the enquiry ready to send.";
+    var a = document.createElement("a");
+    a.href = "mailto:" + CONTACT.email
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(bodyText(v));
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById("copyEnquiry").addEventListener("click", function(){
+    var v = collect(), bad = validate(v);
+    if (bad.length){
+      status.textContent = "Fill the marked fields first, then copy.";
+      document.getElementById("f-" + bad[0]).focus();
+      return;
+    }
+    var text = "To: " + CONTACT.email + "\nSubject: Turnkey enquiry, " + v.brand
+      + ", " + v.city + "\n\n" + bodyText(v);
+    function done(){ status.textContent = "Enquiry copied. Paste it into any email to "
+      + CONTACT.email + "."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err){ status.textContent = "Copy did not work here. Email " + CONTACT.email + " directly."; }
+      ta.remove();
+    }
+  });
+  document.querySelectorAll("#enquiry input, #enquiry select, #enquiry textarea")
+    .forEach(function(el){
+      el.addEventListener("input", function(){
+        el.closest(".field").classList.remove("bad");
+      });
+    });
+}
+
+/* ================= motion engine ================= */
+var io = null;
+function initReveals(){
+  var els = document.querySelectorAll(".clip:not(.in), .rise:not(.in), .line-mask:not(.in)");
+  if (reduced || !("IntersectionObserver" in window)){
+    els.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  if (!io){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }
+  els.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll(".clip:not(.in), .rise:not(.in)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add("in");
+    });
+  }, 1600);
+}
+var mouse = { x:-100, y:-100 }, fol = { x:-100, y:-100 }, prevPos = { x:-100, y:-100 };
+var finePointer = window.matchMedia("(pointer: fine)").matches;
+document.addEventListener("mousemove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
+document.addEventListener("mouseover", function(e){
+  var cursorEl = e.target.closest ? e.target.closest("[data-cursor]") : null;
+  var follower = document.getElementById("follower");
+  if (cursorEl && finePointer){
+    follower.textContent = cursorEl.dataset.cursor;
+    follower.classList.add("on");
+  } else follower.classList.remove("on");
+  var prevEl = e.target.closest ? e.target.closest("[data-preview]") : null;
+  var preview = document.getElementById("preview");
+  if (prevEl && finePointer){
+    var im = preview.querySelector("img");
+    if (im.getAttribute("src") !== prevEl.dataset.preview) im.src = prevEl.dataset.preview;
+    preview.classList.add("on");
+  } else preview.classList.remove("on");
+});
+function scrollTick(){
+  var vh = window.innerHeight;
+  if (!reduced){
+    document.querySelectorAll("[data-parallax]").forEach(function(el){
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (r.top + r.height/2 - vh/2) / vh;
+      var amt = parseFloat(el.dataset.parallax) * 100;
+      el.style.transform = "scale(1.16) translateY(" + (-p * amt * 0.55) + "px)";
+    });
+    document.querySelectorAll(".word-reveal").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var prog = (vh * 0.92 - r.top) / (r.height + vh * 0.35);
+      prog = Math.max(0, Math.min(1, prog));
+      var ws = el.querySelectorAll(".w"), n = Math.floor(prog * ws.length);
+      ws.forEach(function(w,i){ w.style.opacity = i < n ? "1" : ""; });
+    });
+    document.querySelectorAll(".sector-row .word").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var prog = (vh * 0.88 - r.top) / (vh * 0.55);
+      prog = Math.max(0, Math.min(1, prog));
+      el.style.setProperty("--fill", (prog * 100) + "%");
+    });
+    document.querySelectorAll(".client-row").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var d = Math.abs(r.top + r.height/2 - vh * 0.55) / vh;
+      el.style.opacity = Math.max(0.45, 1 - d * 0.65).toFixed(2);
+    });
+    var stage = document.getElementById("heroStage");
+    if (stage){
+      var hr = stage.getBoundingClientRect();
+      var hp = Math.max(0, Math.min(1, -hr.top / (vh * 0.9)));
+      stage.style.transform = "scale(" + (1 + hp * 0.32) + ")";
+      stage.style.opacity = String(1 - hp * 0.25);
+    }
+  }
+  if (finePointer){
+    fol.x += (mouse.x - fol.x) * 0.16; fol.y += (mouse.y - fol.y) * 0.16;
+    var follower = document.getElementById("follower");
+    var on = follower.classList.contains("on");
+    follower.style.transform = "translate(" + fol.x + "px," + fol.y + "px) translate(-50%,-50%) scale("
+      + (on ? 1 : 0.4) + ")";
+    prevPos.x += (mouse.x - prevPos.x) * 0.11; prevPos.y += (mouse.y - prevPos.y) * 0.11;
+    var preview = document.getElementById("preview");
+    var pon = preview.classList.contains("on");
+    preview.style.transform = "translate(" + prevPos.x + "px," + prevPos.y
+      + "px) translate(-50%,-58%) scale(" + (pon ? 1 : 0.92) + ") rotate(-1.5deg)";
+  }
+  requestAnimationFrame(scrollTick);
+}
+requestAnimationFrame(scrollTick);
+
+/* ================= router + chrome ================= */
+var lenis = null;
+if (!reduced && window.Lenis){
+  try {
+    lenis = new window.Lenis({ duration: 1.25, smoothWheel: true });
+    var rafLenis = function(t){ lenis.raf(t); requestAnimationFrame(rafLenis); };
+    requestAnimationFrame(rafLenis);
+  } catch (e){ lenis = null; }
+}
+function scrollTop(){
+  if (lenis) lenis.scrollTo(0, { immediate:true });
+  window.scrollTo(0, 0);
+}
+var HEAD_PILLS = {
+  home: '<span class="head-pill">Introduction</span>',
+  services: '<span class="head-pill">Our offer</span>',
+  work: '<span class="head-pill">Featured projects</span>',
+  project: '<a class="head-pill" href="#/work">Back to work</a>',
+  about: '<span class="head-pill">About</span>',
+  contact: '<span class="head-pill">Contact</span>'
+};
+var firstRoute = true;
+function parseHash(){
+  var h = location.hash.replace(/^#\/?/, "");
+  var parts = h.split("?");
+  var path = parts[0].split("/").filter(Boolean);
+  var params = {};
+  if (parts[1]) parts[1].split("&").forEach(function(kv){
+    var p = kv.split("="); params[p[0]] = decodeURIComponent(p[1] || "");
+  });
+  return { path:path, params:params };
+}
+function route(){
+  var r = parseHash();
+  var view = "home";
+  if (r.path[0] === "services") view = "services";
+  else if (r.path[0] === "work") view = "work";
+  else if (r.path[0] === "project") view = "project";
+  else if (r.path[0] === "about") view = "about";
+  else if (r.path[0] === "contact") view = "contact";
+  function render(){
+    clearTimers(); closeMenu(); closeLightbox();
+    document.body.dataset.view = view;
+    document.getElementById("headPill").innerHTML = HEAD_PILLS[view];
+    if (view === "home") viewHome();
+    else if (view === "services") viewServices();
+    else if (view === "work") viewWork(r.params);
+    else if (view === "project") viewProject(r.path[1]);
+    else if (view === "about") viewAbout();
+    else viewContact(r.params);
+    scrollTop();
+    initReveals();
+    document.querySelectorAll("[data-top]").forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(0, { duration:1.4 });
+        else window.scrollTo({ top:0, behavior: reduced ? "auto" : "smooth" });
+      });
+    });
+  }
+  if (firstRoute || reduced){ firstRoute = false; render(); return; }
+  var wipe = document.getElementById("wipe");
+  wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go");
+  setTimeout(render, 370);
+  setTimeout(function(){ wipe.classList.remove("go"); }, 860);
+}
+window.addEventListener("hashchange", route);
+
+/* menu */
+var menuBtn = document.getElementById("menuBtn");
+function closeMenu(){
+  document.body.classList.remove("menu-open");
+  menuBtn.setAttribute("aria-expanded","false");
+  document.getElementById("menu").setAttribute("aria-hidden","true");
+  if (lenis) lenis.start();
+}
+menuBtn.addEventListener("click", function(){
+  var open = document.body.classList.toggle("menu-open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  document.getElementById("menu").setAttribute("aria-hidden", String(!open));
+  if (lenis){ if (open) lenis.stop(); else lenis.start(); }
+});
+document.querySelectorAll(".menu a").forEach(function(a){
+  a.addEventListener("click", closeMenu);
+});
+/* lightbox controls */
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", function(){ stepLightbox(-1); });
+document.getElementById("lbNext").addEventListener("click", function(){ stepLightbox(1); });
+document.getElementById("lightbox").addEventListener("click", function(e){
+  if (e.target.id === "lightbox" || e.target.classList.contains("lb-stage")) closeLightbox();
+});
+document.addEventListener("keydown", function(e){
+  if (document.getElementById("lightbox").classList.contains("open")){
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") stepLightbox(1);
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+  } else if (e.key === "Escape") closeMenu();
+});
+route();
+</script>
+</body>
+</html>
