@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAIRA. Small business. Bigger Daira.</title>
+<meta name="description" content="DAIRA is a business growth and problem solving partner for small businesses that want to scale and established businesses that want to grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#151517;--ink:#f4f4f0;--mut:#a7a7a2;--dim:#6f6f6a;--line:#262628;--acc:#c8ff3d;--accink:#10130a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acc);color:var(--accink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(10,10,11,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{max-width:1240px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.05em}
+.logo i{color:var(--acc);font-style:normal}
+.logo small{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+.links{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--acc);color:var(--accink);font-weight:800;font-size:15px;padding:16px 30px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;transition:transform .25s,background .25s,color .25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#3a3a3c}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.small{padding:11px 22px;font-size:14px}
+.hero{position:relative;padding:190px 0 130px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:9px 17px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+h1{font-size:clamp(64px,10.5vw,152px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:38px 0 34px;max-width:1050px}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--acc)}
+.sub{max-width:640px;color:var(--mut);font-size:19px;line-height:1.65}
+.actions{display:flex;gap:14px;margin-top:42px;flex-wrap:wrap}
+.heroMeta{display:flex;gap:0;margin-top:86px;border-top:1px solid var(--line);max-width:920px}
+.heroMeta div{flex:1;padding:26px 28px 0 0}
+.heroMeta strong{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:7px}
+.heroMeta span{color:var(--mut);font-size:14.5px;line-height:1.55}
+.ringsWrap{position:absolute;right:-340px;top:40px;width:980px;height:980px;z-index:1;pointer-events:none}
+.ringsWrap svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:#232325;stroke-width:1.2}
+.ring.acc{stroke:var(--acc);stroke-width:1.4;opacity:.75}
+.dot{fill:var(--acc)}
+section{padding:130px 0;position:relative}
+section.alt{background:#0d0d0e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kick{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:28px}
+.kick:before{content:"";width:38px;height:1px;background:var(--acc)}
+h2{font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:850;max-width:900px}
+h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+.lead{color:var(--mut);font-size:18px;line-height:1.7;max-width:660px;margin-top:26px}
+.hl{color:var(--accink);padding:0 .12em;border-radius:4px;background-color:var(--acc);background-repeat:no-repeat}
+.grid{display:grid;gap:18px;margin-top:60px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:38px;min-width:0;overflow-wrap:break-word;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#3d3d40;transform:translateY(-4px)}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--acc)}
+.card h3{font-size:23px;letter-spacing:-.025em;line-height:1.2;margin:20px 0 12px}
+.card p{color:var(--mut);line-height:1.7;font-size:15.5px}
+.chip{display:inline-block;border:1px solid #3a3f2a;color:var(--acc);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chip.plain{border-color:var(--line);color:var(--mut)}
+.snap{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:34px;padding:64px;position:relative;overflow:hidden}
+.snapRings{position:absolute;right:-300px;top:-300px;width:640px;height:640px;pointer-events:none}
+.snapRings svg{width:100%;height:100%}
+.snap>*{position:relative;z-index:1}
+.snap h3.big{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.04em;line-height:1.05;max-width:720px;margin-top:24px}
+.rows{margin-top:52px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:80px 1fr 1fr;gap:24px;padding:30px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:13px;font-weight:800;color:var(--dim);letter-spacing:.12em}
+.row b{font-size:22px;letter-spacing:-.025em}
+.row span{color:var(--mut);font-size:16.5px;line-height:1.55}
+.flow{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch;margin-top:56px}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:34px}
+.step small{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.step .big{font-size:clamp(30px,3vw,42px);font-weight:850;letter-spacing:-.04em;margin:14px 0 10px;line-height:1.05}
+.step .big.acc{color:var(--acc)}
+.step p{color:var(--mut);line-height:1.65;font-size:15px}
+.arrow{display:grid;place-items:center;color:var(--acc);font-size:26px;font-weight:800}
+.note{margin-top:30px;color:var(--dim);font-size:14px;line-height:1.65;max-width:780px}
+.hub{text-align:center;margin-top:64px;position:relative}
+.hub .core{display:inline-block;border:1px solid var(--acc);color:var(--acc);font-weight:800;border-radius:999px;padding:18px 44px;font-size:18px;letter-spacing:-.02em}
+.hub .stem{width:1px;height:52px;background:#3a3a3c;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.steps .card{padding:30px}
+.steps h3{font-size:20px}
+.compare{display:grid;grid-template-columns:1fr 80px 1fr;align-items:stretch;margin-top:60px}
+.or{display:grid;place-items:center;font-weight:900;color:var(--dim);font-size:15px;letter-spacing:.1em}
+ul{list-style:none;padding:0;margin-top:18px}
+li{padding:15px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16px;color:#d8d8d2}
+li:last-child{border-bottom:0}
+.beliefs p{font-size:clamp(27px,3.4vw,44px);font-weight:750;letter-spacing:-.035em;line-height:1.28;padding:30px 0;border-bottom:1px solid var(--line);max-width:1020px}
+.beliefs p em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+#projects,#testimonials,#contact{scroll-margin-top:110px}
+.proof{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);color:#cfcfc8;font-size:14.5px;line-height:1.65}
+.proof a{color:var(--acc);font-weight:700;word-break:break-all}
+.testi{border:1px solid var(--line);border-radius:30px;padding:56px;margin-top:52px;background:var(--panel);position:relative;overflow:hidden}
+.testi .lead{max-width:800px;margin-top:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px;max-width:980px}
+label{font-size:13px;font-weight:700;display:grid;gap:9px;color:#d8d8d2}
+input,select,textarea{font:inherit;padding:16px 18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.full{grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:110px 0 44px;text-align:center;position:relative;overflow:hidden}
+.footRings{position:absolute;left:50%;bottom:-560px;transform:translateX(-50%);width:900px;height:900px;pointer-events:none}
+.footRings svg{width:100%;height:100%}
+footer .wrap{position:relative;z-index:1}
+footer h2{margin:30px auto 0}
+.footLinks{display:flex;gap:30px;justify-content:center;margin:52px 0;flex-wrap:wrap;font-weight:600;color:var(--mut)}
+.footLinks a:hover{color:var(--acc)}
+.footBase{border-top:1px solid var(--line);padding-top:28px;color:var(--dim);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;text-align:left}
+/* scroll motion. Content stays visible when JavaScript is off. */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .95s cubic-bezier(.22,.61,.21,1),transform .95s cubic-bezier(.22,.61,.21,1);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .hl{background-size:0% 100%;transition:background-size 1.15s cubic-bezier(.22,.61,.21,1) .3s}
+.js .in .hl,.js .hl.swept{background-size:100% 100%}
+.js .ringsWrap{transform:scale(.84);opacity:.35;transition:transform 2.2s cubic-bezier(.22,.61,.21,1),opacity 2.2s ease}
+.js .ringsWrap.in{transform:scale(1);opacity:1}
+.js .ring.draw{stroke-dasharray:3200;stroke-dashoffset:3200;transition:stroke-dashoffset 2.6s cubic-bezier(.22,.61,.21,1)}
+.js .in .ring.draw,.js .ringsWrap.in .ring.draw{stroke-dashoffset:0}
+.js .snapRings{transform:scale(.82);transition:transform 2s cubic-bezier(.22,.61,.21,1)}
+.js .snap.in .snapRings{transform:scale(1)}
+.js .hub .stem{transform:scaleY(0);transform-origin:top;transition:transform 1.1s cubic-bezier(.22,.61,.21,1) .25s}
+.js .hub.in .stem{transform:scaleY(1)}
+.js .footRings{transform:translateX(-50%) scale(.85);transition:transform 2s cubic-bezier(.22,.61,.21,1)}
+.js footer.in .footRings{transform:translateX(-50%) scale(1)}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.js .reveal,.js .ringsWrap,.js .snapRings,.js .hub .stem,.js .footRings{opacity:1!important;transform:none!important;transition:none!important}
+.js .footRings{transform:translateX(-50%)!important}
+.js .hl{background-size:100% 100%!important;transition:none!important}
+.js .ring.draw{stroke-dashoffset:0!important;transition:none!important}
+.card,.btn{transition:none}
+}
+@media(max-width:980px){
+.links{display:none}
+.steps{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(2,1fr)}
+.ringsWrap{right:-560px;opacity:.6}
+}
+@media(max-width:720px){
+.wrap{padding:0 22px}
+.navin{padding:14px 22px}
+.hero{padding:150px 0 90px}
+section{padding:84px 0}
+.g3,.g2,.steps{grid-template-columns:1fr}
+.row{grid-template-columns:48px 1fr}
+.row span{grid-column:2}
+.flow{grid-template-columns:1fr}
+.arrow{height:52px;transform:rotate(90deg)}
+.compare{grid-template-columns:1fr}
+.or{padding:20px}
+.snap{padding:36px 24px;border-radius:26px}
+.testi{padding:36px 24px}
+form{grid-template-columns:1fr}
+.heroMeta{flex-direction:column;gap:8px}
+.heroMeta div{padding-top:20px}
+.card{padding:30px 26px}
+.footBase{flex-direction:column}
+.ringsWrap{width:640px;height:640px;right:-420px;top:120px}
+}
+</style>
+</head>
+<body id="top">
+<nav><div class="navin">
+<a class="logo" href="#top">daira<i>.</i><small>EXPAND YOUR DAIRA</small></a>
+<div class="links"><a href="#services">What we do</a><a href="#approach">Approach</a><a href="#industries">Who we help</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a></div>
+<a class="btn small" href="#contact">Let us talk</a>
+</div></nav>
+
+<header class="hero">
+<div class="ringsWrap" aria-hidden="true"><svg viewBox="0 0 1000 1000"><circle class="ring draw" cx="500" cy="500" r="150"/><circle class="ring draw" cx="500" cy="500" r="255"/><circle class="ring acc draw" cx="500" cy="500" r="365"/><circle class="ring draw" cx="500" cy="500" r="475"/><circle class="dot" cx="500" cy="135" r="8"/><circle class="dot" cx="865" cy="500" r="8"/><circle class="dot" cx="245" cy="500" r="6"/></svg></div>
+<div class="wrap">
+<span class="eyebrow reveal"><b></b> Business growth and problem solving partner</span>
+<h1 class="reveal">Small business.<br><em>Bigger Daira.</em></h1>
+<p class="sub reveal">Building a business is hard. Standing out in a crowded market is harder. We help ambitious businesses build stronger brands, reach the right people and grow with purpose.</p>
+<div class="actions reveal"><a class="btn" href="#contact">Let us grow together</a><a class="btn ghost" href="#approach">Discover our approach</a></div>
+<div class="heroMeta reveal">
+<div><strong>Outside. The market</strong><span>A crowded market where established names already hold customer attention. Your business needs to be noticed.</span></div>
+<div><strong>At the centre</strong><span>Good work inside a small circle. DAIRA expands the circle so the right people outside it can find you and choose you.</span></div>
+<div><strong>Inside. The work</strong><span>Manual work made simple, and one dashboard where the decision maker sees everything, fully transparent.</span></div>
+</div>
+</div>
+</header>
+
+<section><div class="wrap">
+<div class="kick reveal">01. The market reality</div>
+<h2 class="reveal">Opening a business is one thing. <span class="hl">Getting noticed</span> is another.</h2>
+<p class="lead reveal">Your city already has dozens of businesses doing what you do. Some have loyal customers. Some have stronger brands. Some have been around for years. So what makes someone choose you?</p>
+<div class="snap reveal">
+<div class="snapRings" aria-hidden="true"><svg viewBox="0 0 1000 1000"><circle class="ring draw" cx="500" cy="500" r="180"/><circle class="ring draw" cx="500" cy="500" r="320"/><circle class="ring acc draw" cx="500" cy="500" r="460"/></svg></div>
+<span class="chip">An illustrative snapshot</span>
+<h3 class="big">One business. A crowded market. A busy team.</h3>
+<div class="rows">
+<div class="row reveal"><span class="num">01</span><b>New business</b><span>How do we scale?</span></div>
+<div class="row reveal"><span class="num">02</span><b>Established business</b><span>How do we grow, and what must change?</span></div>
+<div class="row reveal"><span class="num">03</span><b>Customers are there</b><span>But the team cannot adapt, and the challenges keep coming.</span></div>
+</div>
+<p class="lead" style="margin-top:48px">DAIRA finds the problem. Builds the solution. <span style="color:var(--ink);font-weight:700">Automates the manual work.</span></p>
+<div class="flow">
+<div class="step reveal"><small>THE FILES</small><div class="big">BOQ. MB sheet.</div><p>More files like these. The manual work sitting inside the business, day after day.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step reveal"><small>BY HAND</small><div class="big">3 to 4 days</div><p>For work of less than a day, done by hand, the same work stretches across days.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step reveal"><small>WITH DAIRA</small><div class="big acc">One dashboard</div><p>The decision maker sees everything in one place. Fully transparent.</p></div>
+</div>
+<p class="note">Illustrative example. Automating manual work saves time, money and team effort. Good product matters, but it is only the beginning. People need a reason to notice you, remember you and come back. That is where DAIRA comes in.</p>
+</div>
+</div></section>
+
+<section class="alt" style="padding-top:130px"><div class="wrap">
+<div class="kick reveal">02. The DAIRA philosophy</div>
+<h2 class="reveal">We do not just see a business. We see <em>what it can become.</em></h2>
+<p class="lead reveal">Every business has untapped potential. The right positioning, identity, marketing and customer experience can change how the market sees you, and how far you can go.</p>
+<div class="grid g3" id="principles"></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<div class="kick reveal">03. What we do</div>
+<h2 class="reveal">Everything your business needs to <span class="hl">move forward.</span></h2>
+<p class="lead reveal">Not a ready made list of deliverables. A thoughtful mix of capabilities, shaped around what your business actually needs. Every business is different. The right scope is shaped around your goals, priorities and stage of growth.</p>
+<div class="grid g3" id="serviceGrid"></div>
+</div></section>
+
+<section id="approach" class="alt"><div class="wrap">
+<div class="kick reveal">04. How we work</div>
+<h2 class="reveal">First, we understand. Then, <em>we build.</em></h2>
+<p class="lead reveal">We do not believe in random marketing. We believe in understanding first, then building. A clear process keeps every move connected to a bigger picture. No shortcuts. No guesswork. Just thoughtful progress.</p>
+<div class="hub reveal"><span class="core">Your business</span><div class="stem"></div></div>
+<div class="steps" id="stepGrid"></div>
+</div></section>
+
+<section id="industries"><div class="wrap">
+<div class="kick reveal">05. Who we help</div>
+<h2 class="reveal">Built for the <span class="hl">business builders.</span></h2>
+<p class="lead reveal">From a brand taking its first big step to an established business ready for its next one, if you are serious about what you are building, there is room for us to work together.</p>
+<div class="rows" id="builderRows" style="margin-top:56px"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="kick reveal">06. A business growth scenario</div>
+<h2 class="reveal">What happens when a business gets the <em>right direction?</em></h2>
+<p class="lead reveal">An illustrative example, not a client case study. The same business, the same ambition, but a more considered way to build its place in the market.</p>
+<div class="compare">
+<div class="card reveal"><span class="chip plain">The starting point</span><h3>Good work. No clear reason to choose it.</h3><ul><li>No clear positioning</li><li>Weak or inconsistent brand identity</li><li>Limited digital visibility</li><li>No structured marketing strategy</li><li>No clear customer acquisition approach</li></ul><p style="margin-top:18px">The business exists, but the market has little reason to remember it.</p></div>
+<div class="or" aria-hidden="true">→</div>
+<div class="card reveal"><span class="chip">With direction</span><h3>A clearer place in the customer mind.</h3><ul><li>Clearer brand positioning</li><li>Stronger, recognizable visual identity</li><li>Consistent digital presence</li><li>More structured marketing activity</li><li>A better defined customer journey</li></ul><p style="margin-top:18px">The business has a direction. Every touchpoint starts telling the same story.</p></div>
+</div>
+<p class="note">This is a hypothetical illustration of the DAIRA approach. It does not represent a real client engagement or promise specific business results.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="kick reveal">07. The DAIRA difference</div>
+<h2 class="reveal">Not another agency sending you <span class="hl">monthly reports.</span></h2>
+<p class="lead reveal">Good work starts with a better question. We put the business before the brief, so the work has somewhere meaningful to go.</p>
+<div class="compare">
+<div class="card reveal"><span class="chip plain">A transactional approach</span><ul><li>Deliverables first</li><li>Generic marketing plans</li><li>One size fits all solutions</li><li>Focus on appearances</li></ul></div>
+<div class="or">OR</div>
+<div class="card reveal"><span class="chip">The DAIRA approach</span><ul><li>Business understanding first</li><li>Strategy before execution</li><li>Plans shaped around your needs</li><li>Focus on meaningful outcomes</li></ul></div>
+</div>
+</div></section>
+
+<section class="alt beliefs"><div class="wrap">
+<div class="kick reveal">08. What we believe</div>
+<p class="reveal">We believe a small business should never think small.</p>
+<p class="reveal">We believe every business has the potential to become a <em>recognizable name.</em></p>
+<p class="reveal">We believe great businesses deserve to be seen.</p>
+<p class="reveal">We believe growth starts with understanding.</p>
+<p class="reveal">We believe in doing more than what is written in a proposal.</p>
+<p class="reveal">And above all, we believe that when you build someone's business, you should care about it like it is your own. <em>This is DAIRA.</em></p>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<div class="kick reveal">Projects. Real work, built by the founder</div>
+<h2 class="reveal">Real projects. <em>Real work.</em></h2>
+<p class="lead reveal">These projects were built by the founder of DAIRA. They are shown as founder built work, not as DAIRA client work.</p>
+<div class="grid g2" id="projectGrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div>
+
+<div id="testimonials" style="margin-top:120px">
+<div class="kick reveal">Testimonials. Only real words</div>
+<h2 class="reveal">What clients say.</h2>
+<div class="testi reveal">
+<p class="lead">DAIRA is new, and we will not invent praise. Client words will appear here only when a real client gives them to us, with that client name and photo. Until then, judge us by the real work above.</p>
+<p class="lead" style="margin-top:22px">Work with us, and let your result become the first real story on this page.</p>
+<p style="margin-top:36px"><a class="btn" href="#contact">Talk to DAIRA</a></p>
+</div>
+</div>
+
+<div id="contact" style="margin-top:120px">
+<div class="kick reveal">09. Your next chapter</div>
+<h2 class="reveal">Your business has a bigger future. Let us build its <em>Daira.</em></h2>
+<p class="lead reveal">Tell us what you are building. We will help you understand what it could become. Good things start with a conversation. No pressure, no big presentation.</p>
+<form id="enquiry">
+<label>Your name<input required name="name" placeholder="What should we call you?"></label>
+<label>Business name<input required name="business" placeholder="Your business name"></label>
+<label>Business category<select required name="category"><option value="">Select your industry</option><option>D2C businesses</option><option>B2B businesses</option><option>Beauty and wellness</option><option>Fitness and lifestyle</option><option>Homegrown brand</option><option>Startup</option><option>Professional services</option><option>Other</option></select></label>
+<label>Contact number<input required name="phone" type="tel" placeholder="Your phone number"></label>
+<label class="full">Email address<input required name="email" type="email" placeholder="you@yourbusiness.com"></label>
+<label class="full">What is your biggest business challenge?<textarea required name="challenge" rows="4" placeholder="Tell us where you are, and where you want to go"></textarea></label>
+<div class="full"><button class="btn" type="submit">Send your enquiry</button>
+<p class="note" id="formNote">Direct contact details for DAIRA are being set up, so this form cannot send yet. No pitch deck needed when it opens. Just tell us a little about what you are building.</p></div>
+</form>
+</div>
+</div></section>
+
+<footer>
+<div class="footRings" aria-hidden="true"><svg viewBox="0 0 1000 1000"><circle class="ring draw" cx="500" cy="500" r="190"/><circle class="ring draw" cx="500" cy="500" r="330"/><circle class="ring acc draw" cx="500" cy="500" r="470"/></svg></div>
+<div class="wrap">
+<span class="eyebrow reveal"><b></b> Making room for business growth</span>
+<h2 class="reveal">Small business.<br><em>Bigger Daira.</em></h2>
+<p class="reveal" style="margin-top:44px"><a class="btn" href="#contact" style="padding:19px 44px;font-size:17px">Start a conversation</a></p>
+<div class="footLinks"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a><a href="#top">daira.in</a></div>
+<div class="footBase"><span>© <span id="year"></span> DAIRA. All rights reserved.</span><span>Built around a bigger idea.</span><a href="#top">Back to top</a></div>
+</div>
+</footer>
+
+<script>
+var principles=['Understand before we act.','Differentiate before we compete.','Build identity before chasing attention.','Reach the right people.','Grow with purpose.','Make room for more.'];
+document.getElementById('principles').innerHTML=principles.map(function(p,i){return '<div class="card reveal" style="--d:'+(i%3*110)+'ms"><span class="num">0'+(i+1)+'</span><h3>'+p+'</h3></div>';}).join('');
+var services=[['Brand strategy and positioning','We get to know your business, your competitors and your customers. Then we find the space your brand can own, and give people a reason to choose you.'],['Branding and identity','A clear name, a distinctive identity and a consistent visual language. We build the pieces that make your business recognizable, credible and worth remembering.'],['Digital presence','Your website, landing pages and social profiles should work together. We create useful digital touchpoints that make it easier for the right people to find and trust you.'],['Marketing and reach','Thoughtful campaigns, content plans and advertising that put your business in front of the people most likely to care. Less noise, more intention.'],['Content and storytelling','We turn what makes your business valuable into stories people can understand, connect with and remember, across the places where they spend their time.'],['Growth strategy','We look at what is working, where customers drop off and what could come next. Then we make a practical plan and keep improving it with you.']];
+document.getElementById('serviceGrid').innerHTML=services.map(function(s,i){return '<div class="card reveal" style="--d:'+(i%3*110)+'ms"><span class="num">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';}).join('');
+var steps=[['Discover','We listen, ask better questions and understand your business, goals, customers, competitors and current position.'],['Strategize','We find the opportunity, define your position and turn the big ambition into a practical growth roadmap.'],['Build','We create the identity, digital presence and marketing foundations your business needs to move forward.'],['Activate','We put the plan into action. Launch campaigns, build reach and connect your business with potential customers.'],['Evolve','We pay attention to the response, learn from what happens and keep making the approach better.']];
+document.getElementById('stepGrid').innerHTML=steps.map(function(s,i){return '<div class="card reveal" style="--d:'+(i*110)+'ms"><span class="num">STEP 0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';}).join('');
+var builders=[['D2C businesses','Sell directly to the people who want what you make, and make them come back.'],['B2B businesses','Win the trust of other businesses with a clear name and a clear reason to choose you.'],['Beauty and wellness','Make the care you put in easy to recognize.'],['Fitness and lifestyle','Build a community that moves with your brand.'],['Homegrown brands','Turn a good product into a name people know.'],['Startups and services','Turn a promising idea into a clear proposition.']];
+document.getElementById('builderRows').innerHTML=builders.map(function(b,i){return '<div class="row reveal" style="--d:'+(i*80)+'ms"><span class="num">0'+(i+1)+'</span><b>'+b[0]+'</b><span>'+b[1]+'</span></div>';}).join('');
+var projects=[['Marketplace','Elder O Buddy','A building materials marketplace for turnkey home construction, built and improved commit by commit by the founder. The code is public, so anyone can open it and see the real work.','See the real code at <a href="https://github.com/shadab69/elderbuddy" target="_blank" rel="noopener">github.com/shadab69/elderbuddy</a>'],['Team system','Daily supervisor board and ticket panel','Built for a retail fit out team. Fifty supervisors each update their own work every day, store issues become tickets, and the admin can see at a glance whose update has not come. Yesterday is never copied forward, so the board always shows today.','In daily use by a team of 50 supervisors across cities.'],['Automation','Payment reminder tracker','A tracker that sends invoice reminders on its own. Fill in the client, invoice, amount and due date once, and reminders go out before the due date, on the due date, and then every few days until the payment is marked paid.','Marking an invoice paid stops its reminders at once.']];
+document.getElementById('projectGrid').innerHTML=projects.map(function(p,i){return '<div class="card reveal" style="--d:'+(i*110)+'ms"><span class="chip">'+p[0]+'</span><h3>'+p[1]+'</h3><p>'+p[2]+'</p><p class="proof">'+p[3]+'</p></div>';}).join('');
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('enquiry').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formNote').textContent='Thank you. Direct contact details for DAIRA are being set up, so this form cannot send yet. Your details have not been sent anywhere.';});
+(function(){
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var targets=document.querySelectorAll('.reveal,.ringsWrap,.snap,footer,.hub');
+function show(el){el.classList.add('in');var h=el.querySelectorAll?el.querySelectorAll('.hl'):[];h.forEach(function(x){x.classList.add('swept');});}
+if(reduced||!('IntersectionObserver' in window)){targets.forEach(show);return;}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target);}});},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+targets.forEach(function(el){io.observe(el);});
+setTimeout(function(){targets.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)show(el);});},700);
+})();
+</script>
+</body>
+</html>
