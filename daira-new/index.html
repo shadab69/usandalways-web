@@ -82,7 +82,16 @@ h2 .hl{background:linear-gradient(transparent 60%,#FFD34D 60%,#FFD34D 94%,transp
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .steps .card{padding:26px}.steps h3{font-size:18px}
 /* dark */
-.dark-sec{background:var(--ink);color:#fff;border-radius:36px;margin:0 14px;padding:100px 0}
+.dark-sec{background:var(--ink);color:#fff;border-radius:36px;margin:0 14px;padding:100px 0;overflow:visible}
+#projects,#testimonials,#contact{scroll-margin-top:130px}
+#projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#projectGrid .card{min-width:0;overflow-wrap:break-word}
+#projectGrid .card h3{margin-top:18px;font-size:24px;line-height:1.2}
+#projectGrid .proof{margin-top:18px;padding-top:16px;border-top:1px solid #262626;color:#CFCFCF;font-size:14px;line-height:1.6}
+#projectGrid .proof a{color:var(--yellow);font-weight:700;word-break:break-all}
+.testi{background:#141414;border:1px solid #262626;border-radius:28px;padding:44px;margin-top:40px}
+.testi .lead{max-width:760px}
+@media(max-width:900px){.testi{padding:30px 24px}}
 .dark-sec .lead{color:#B9B9B9}
 .dark-sec .card{background:#141414;box-shadow:none;border:1px solid #262626}
 .dark-sec .card p{color:#A8A8A8}
@@ -104,7 +113,7 @@ footer .dot{position:absolute;width:14px;height:14px;border-radius:50%;backgroun
 footer h2{margin:0 auto;max-width:760px}
 .foot-links{display:flex;gap:28px;justify-content:center;margin:44px 0;flex-wrap:wrap;font-weight:600;color:#CFCFCF}
 .foot-base{border-top:1px solid #222;padding-top:26px;color:#8A8A8A;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:900px){.links{display:none}.wrap{padding:0 22px}.hero{padding:64px 22px 0}.arc{height:auto;display:grid;gap:16px;padding-bottom:30px}.arc svg.rings{display:none}.tile{position:static;width:auto!important;transform:none;animation:none}.g3,.g2,.steps{grid-template-columns:1fr}.row,.builders .row{grid-template-columns:44px 1fr}.row span{grid-column:2}.flow{flex-direction:column}.arrow{width:auto;height:44px;transform:rotate(90deg)}.compare{grid-template-columns:1fr}.or{padding:16px}.snap{padding:32px 24px}form{grid-template-columns:1fr}section{padding:72px 0}.canvas{margin:0;border-radius:0}footer,.dark-sec{margin:0;border-radius:0}nav{margin:12px 14px 0}}
+@media(max-width:900px){.links{display:none}.wrap{padding:0 22px}.hero{padding:64px 22px 0}.arc{height:auto;display:grid;gap:16px;padding-bottom:30px}.arc svg.rings{display:none}.tile{position:static;width:auto!important;transform:none;animation:none}.g3,.g2,.steps{grid-template-columns:1fr}.row,.builders .row{grid-template-columns:44px 1fr}.row span{grid-column:2}.flow{flex-direction:column}.arrow{width:auto;height:44px;transform:rotate(90deg)}.compare{grid-template-columns:1fr}.or{padding:16px}.snap{padding:32px 24px}form{grid-template-columns:1fr}section{padding:72px 0}.canvas{margin:0;border-radius:0}footer,.dark-sec{margin:0;border-radius:0}.dark-sec{padding:72px 0}#projectGrid{grid-template-columns:minmax(0,1fr)}#projects,#testimonials,#contact{scroll-margin-top:100px}nav{margin:12px 14px 0}}
 </style>
 </head>
 <body>
@@ -220,8 +229,11 @@ footer h2{margin:0 auto;max-width:760px}
 <div id="testimonials" style="margin-top:90px">
 <div class="kick">Testimonials. Only real words</div>
 <h2>What clients say.</h2>
-<p class="lead">DAIRA is new, and we will not invent praise. Client words will appear here only when a real client gives them to us, with that client name and photo. Until then, judge us by the real work above. Then talk to us about your business, and let your result become the first story here.</p>
+<div class="testi">
+<p class="lead" style="margin-top:0">DAIRA is new, and we will not invent praise. Client words will appear here only when a real client gives them to us, with that client name and photo. Until then, judge us by the real work above.</p>
+<p class="lead">Work with us, and let your result become the first real story on this page.</p>
 <p style="margin-top:30px"><a class="btn" href="#contact">Talk to DAIRA</a></p>
+</div>
 </div>
 <div id="contact" style="margin-top:90px">
 <div class="kick">09. Your next chapter</div>
@@ -260,8 +272,8 @@ const steps=[['Discover','We listen, ask better questions and understand your bu
 document.getElementById('stepGrid').innerHTML=steps.map((s,i)=>`<div class="card"><span class="num">STEP 0${i+1}</span><h3 style="margin-top:10px">${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const builders=[['Restaurants and cafes','Great food deserves more than word of mouth.'],['Local retail','Give people a reason to walk into your store.'],['Beauty and wellness','Make the care you put in easy to recognize.'],['Fitness and lifestyle','Build a community that moves with your brand.'],['Homegrown brands','Turn a good product into a name people know.'],['Startups and services','Turn a promising idea into a clear proposition.']];
 document.getElementById('builderRows').innerHTML=builders.map((b,i)=>`<div class="row"><span class="num">0${i+1}</span><b>${b[0]}</b><span>${b[1]}</span></div>`).join('');
-const projects=[['Marketplace','Building materials marketplace','A marketplace for building materials and turnkey home construction, built and improved commit by commit by the founder.'],['Team system','Daily supervisor board and ticket panel','Built for a retail fit out team. Every supervisor updates his own work each day, store issues become tickets, and the admin can see at a glance whose update has not come.'],['Automation','Payment reminder tracker','Invoice reminders that go out on their own before the due date, on the due date, and then every few days until the payment is marked paid.'],['This website','The DAIRA website','This website itself. Built to say clearly what DAIRA does, for new businesses that want to scale and established businesses that want to grow.']];
-document.getElementById('projectGrid').innerHTML=projects.map(p=>`<div class="card"><span class="chip y">${p[0]}</span><h3 style="margin-top:18px;font-size:24px">${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+const projects=[['Marketplace','Elder O Buddy','A building materials marketplace for turnkey home construction, built and improved commit by commit by the founder. The code is public, so anyone can open it and see the real work.','See the real code at <a href="https://github.com/shadab69/elderbuddy" target="_blank" rel="noopener">github.com/shadab69/elderbuddy</a>'],['Team system','Daily supervisor board and ticket panel','Built for a retail fit out team. Fifty supervisors each update their own work every day, store issues become tickets, and the admin can see at a glance whose update has not come. Yesterday is never copied forward, so the board always shows today.','In daily use by a team of 50 supervisors across cities.'],['Automation','Payment reminder tracker','A tracker that sends invoice reminders on its own. Fill in the client, invoice, amount and due date once, and reminders go out before the due date, on the due date, and then every few days until the payment is marked paid.','Marking an invoice paid stops its reminders at once.']];
+document.getElementById('projectGrid').innerHTML=projects.map(p=>`<div class="card"><span class="chip y">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p><p class="proof">${p[3]}</p></div>`).join('');
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formNote').textContent='Thank you. Direct contact details for DAIRA are being set up, so this form cannot send yet. Your details have not been sent anywhere.';});
 </script>
